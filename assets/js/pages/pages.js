@@ -29,7 +29,7 @@ function home() {
       <div>${news.slice(0, 4).map(n => `<a class="news-i" href="${e(n.u)}" target="_blank" rel="noopener">${first(n.img) ? `<img src="${e(small(n.img))}" alt="" loading="lazy">` : '<span></span>'}<div><span class="meta">${e(fdate(n))}</span><h3>${t(n.t)}</h3></div></a>`).join('')}</div></div>
   </div></div></section>
 
-  <section class="sec alt hillbg" style="--hill:url('assets/images/backgrounds/hills.jpg')"><div class="wrap">
+  <section class="sec alt hillbg" style="--hill:url('${new URL('assets/images/backgrounds/hills.jpg', document.baseURI).href}')"><div class="wrap">
     <div class="split">
       <div><span class="k">${e(D.about.kick)}</span><h2>${e(D.about.title)}</h2>${D.about.text.map(p => `<p class="muted">${e(p)}</p>`).join('')}
         <p class="muted">The college is governed by its Governing Body, regulated by the Bangladesh Medical & Dental Council (BM&DC) and affiliated with the Bangladesh University of Professionals (BUP).</p>
@@ -67,7 +67,7 @@ function home() {
     </div>
   </div></section>
 
-  <section class="sec alt hillbg campbg" style="--hill:url('assets/images/backgrounds/campus.jpg')"><div class="wrap">${sh('Facilities', 'Campus & facilities', 'A residential campus inside Chattogram Cantonment, with clinical training at CMH Chattogram.', moreLink('#/campus-life', 'Campus life'))}
+  <section class="sec alt hillbg campbg" style="--hill:url('${new URL('assets/images/backgrounds/campus.jpg', document.baseURI).href}')"><div class="wrap">${sh('Facilities', 'Campus & facilities', 'A residential campus inside Chattogram Cantonment, with clinical training at CMH Chattogram.', moreLink('#/campus-life', 'Campus life'))}
     <div class="grid g3">${D.facilityCards.map(f => `<a class="box fcl" href="${href(f[5] || 'library')}">${ic(f[0])}<h3>${e(f[2])}</h3><p class="muted">${e(f[3])}</p><span class="go">Learn more</span></a>`).join('')}</div></div></section>
 
   <section class="sec"><div class="wrap"><div class="jr">

@@ -37,6 +37,11 @@ Object.assign(SEG, {
     return `<section class="dh2"><div class="dh2i">${deptArt(d)}<div class="dh2o">${dic(d)}<span class="ph ph-${e(d.cat)}">${e(d.phase)}</span><p>${e(d.blurb)}</p></div>${d.imgCredit ? `<a class="credit" href="${e(d.imgCredit.url)}" target="_blank" rel="noopener">Photo: ${e(d.imgCredit.by)} · ${e(d.imgCredit.lic)}</a>` : ''}</div>
       <div class="dstrip"><div>${ic('cal')}<span><small>Phase</small><b>${e(d.phase)}</b></span></div><div>${ic('cap')}<span><small>Examination</small><b>${e(x.exam || '—')}</b></span></div><div>${ic('building')}<span><small>Teaching facilities</small><b>${e(d.where)}</b></span></div><div>${ic('users')}<span><small>${d.head ? 'Head of department' : 'Faculty'}</small><b>${e(d.head || (nf ? nf + (nf === 1 ? ' member' : ' members') : 'To be announced'))}</b></span></div></div></section>
       ${x.about ? `<section><h2>About the department</h2><div class="dabout"><p class="lead2">${e(x.about)}</p></div></section>` : ''}`; },
+  deptPeople: (g, p) => {
+    const l = D.people.filter(x => x.dept === p.dept).sort((a, b) => (a.forder ?? 99) - (b.forder ?? 99));
+    return `<section><h2>Faculty</h2>${l.length ? `<p class="muted fac-n">${l.length} ${l.length === 1 ? 'member' : 'members'}</p><div class="fac-g">${l.map((x, i) => `<a class="fac-c${i === 0 ? ' head' : ''}" href="#/staff/${e(x.id)}"><span class="fac-ph">${avatar(x)}</span><span class="fac-b"><small>${e(x.fpost || x.post || '')}</small><b>${e(pname(x))}</b>${x.exp ? `<span>${e(x.exp)}</span>` : ''}</span></a>`).join('')}</div>`
+      : '<p class="muted">Faculty details will be published soon.</p>'}</section>`;
+  },
   deptFacts: (g, p) => { const d = dept(p), x = (D.deptX || {})[d.id] || {};
     return `<section><h2>What students learn</h2><ol class="tgrid">${d.topics.map((t2, k) => `<li><span class="tn">${String(k + 1).padStart(2, '0')}</span><span>${e(t2)}</span></li>`).join('')}</ol></section>
       ${x.methods ? `<section><h2>How it is taught</h2><div class="mgrid">${x.methods.map(m => `<div>${ic(m[0])}<b>${e(m[1])}</b></div>`).join('')}</div></section>` : ''}

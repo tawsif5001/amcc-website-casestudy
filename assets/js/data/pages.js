@@ -39,3 +39,22 @@ window.SITE.fees = {
     agent: { name: "Fortune Education", addr: "23/C, Zigatola, Dhaka-1209", phones: ["+880 1995-529533", "+91 99033 55537"], web: "https://fortuneedu.org", services: "Attestation, eligibility certificate, visa guidance, documentation, airport pick-up and drop" }
   }
 };
+
+/* international admission details (as published on amcc.edu.bd/international-student) */
+window.SITE.intlAdm = {
+  apply: "https://fortuneedu.org/application/",
+  eligibility: [
+    ["cap", "Educational background", "12 years of schooling (higher secondary, A-level or equivalent) with Biology, Chemistry and Physics."],
+    ["award", "Minimum marks", "An aggregate of at least 70% in Biology, Chemistry and Physics. Requirements for O/A-level students may vary slightly."],
+    ["globe", "English proficiency", "Teaching is in English. Students whose first language is not English may need IELTS or TOEFL scores."]
+  ],
+  documents: ["Academic certificates and transcripts (O/A-level or equivalent)", "Copy of a valid passport", "Recent passport-size photographs", "Medical certificate of fitness", "Proof of English proficiency, if applicable", "Non-refundable application processing fee"],
+  steps: [
+    ["Check eligibility", "Make sure your schooling, marks and English meet the criteria above."],
+    ["Apply with documents", "Submit the application form and documents through the authorised representative."],
+    ["Entrance exam, if required", "Depending on your country, you may sit an entrance test or be admitted on high-school results."],
+    ["Online interview", "Some candidates are invited to a short online interview."],
+    ["Offer and visa", "After the offer of admission, apply for a student visa with the college's guidance."]
+  ],
+  prospectus: ["assets/images/prospectus/intl-01.jpg", "assets/images/prospectus/intl-02.jpg", "assets/images/prospectus/intl-03.jpg", "assets/images/prospectus/intl-04.jpg", "assets/images/prospectus/intl-05.jpg", "assets/images/prospectus/intl-06.jpg", "assets/images/prospectus/intl-07.jpg", "assets/images/prospectus/intl-08.jpg", "assets/images/prospectus/intl-09.jpg", "assets/images/prospectus/intl-10.jpg", "assets/images/prospectus/intl-11.jpg", "assets/images/prospectus/intl-12.jpg", "assets/images/prospectus/intl-13.jpg", "assets/images/prospectus/intl-14.jpg"]
+};

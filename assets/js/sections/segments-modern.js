@@ -19,7 +19,7 @@ const bookCard = (i, L) => { const cat = (L.cats.find(c => c.id === i.type) || {
     <span class="bm">${i.year ? `<span>${ic('cal')} ${e(i.year)}</span>` : ''}${i.shelf ? `<span>${ic('book')} Shelf ${e(i.shelf)}</span>` : ''}</span></span></${tag}>`; };
 const imgPool = () => [...D.campus.map(c => [c.img, c.cap]), ...D.gallery.map(g => [first(g.img), g.t]), ...D.news.filter(n => n.k === 'News' && first(n.img)).map(n => [first(n.img), n.t])];
 const dept = p => D.departments.find(x => x.id === p.dept);
-const absu = u => /^data:/.test(u) ? u : new URL(u, location.href).href;
+const absu = u => /^data:/.test(u) ? u : new URL(u, document.baseURI).href;
 
 Object.assign(SEG, {
   elib: g => { const L = D.library, items = g.compact ? L.items.slice(0, 6) : L.items;
@@ -63,15 +63,15 @@ Object.assign(SEG, {
         <div>${ic('bed')}<b>Residential life</b><span>Dormitories with modern amenities and comprehensive security.</span></div>
         <div>${ic('hospital')}<b>Clinical training</b><span>Bedside teaching at CMH Chattogram, with a 500-bed hospital under construction.</span></div>
         <div>${ic('pin')}<b>A port-city base</b><span>Bangladesh’s gateway to the sea, between the hills and the Bay of Bengal.</span></div></div></section>
-      <section><h2>How to apply</h2><ol class="isteps">
-        <li><b>Check eligibility</b><span>Review the academic requirements for foreign students and the current fee.</span></li>
-        <li><b>Prepare documents</b><span>Gather your passport, certificates and the other papers listed below.</span></li>
-        <li><b>Submit your application</b><span>Apply through the official channel announced for the session.</span></li>
-        <li><b>Confirmation &amp; visa</b><span>After selection, complete enrolment and apply for a student visa.</span></li></ol></section>
-      <section><h2>Documents usually required</h2><ul class="ogrid idocs">${['Valid passport', 'O/A-level, SSC/HSC or equivalent certificates and transcripts', 'Equivalence certificate where applicable', 'Recent passport-size photographs', 'Medical fitness certificate', 'Proof of ability to pay fees'].map(x => `<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul>
+      <section><h2>Eligibility</h2><div class="fx-f">${D.intlAdm.eligibility.map(x => `<div>${ic(x[0])}<b>${e(x[1])}</b><span>${e(x[2])}</span></div>`).join('')}</div></section>
+      <section><h2>How to apply</h2><ol class="isteps is5">${D.intlAdm.steps.map(x => `<li><b>${e(x[0])}</b><span>${e(x[1])}</span></li>`).join('')}</ol>
+        <p style="margin-top:18px"><a class="btn btn-p" href="${e(D.intlAdm.apply)}" target="_blank" rel="noopener">Apply online ${ic('ext')}</a></p></section>
+      <section><h2>Documents required</h2><ul class="ogrid idocs">${D.intlAdm.documents.map(x => `<li>${ic('check')}<span>${e(x)}</span></li>`).join('')}</ul>
         <p class="muted small" style="margin-top:12px">Requirements can change each session. Always confirm with the college before applying.</p></section>
+      <section><h2>Prospectus for international students</h2><p class="muted" style="margin-top:-6px">${D.intlAdm.prospectus.length} pages. Select a page to open it full size.</p>
+        <div class="pros-g">${D.intlAdm.prospectus.map((src, i) => `<a href="${e(absu(src))}" target="_blank" rel="noopener" aria-label="Prospectus page ${i + 1}"><img src="${e(absu(src))}" alt="Prospectus page ${i + 1}" loading="lazy"><span>${i + 1}</span></a>`).join('')}</div></section>
       <section><div class="icta"><div><b>Questions about studying at AMCC?</b><span>Contact the college office or read the latest details on the official website.</span></div>
-        <div class="icta-b"><a class="btn btn-p" href="mailto:${e(S.email)}">${ic('mail')} Email the college</a><a class="btn btn-o" href="${href('fee-international')}">International fees</a><a class="adm3-lk" href="${e(off)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a></div></div></section>`; },
+        <div class="icta-b"><a class="btn btn-p" href="${e(D.intlAdm.apply)}" target="_blank" rel="noopener">Apply online ${ic('ext')}</a><a class="btn btn-o" href="mailto:${e(S.email)}">${ic('mail')} Email the college</a><a class="btn btn-o" href="${href('fee-international')}">International fees</a><a class="adm3-lk" href="${e(off)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a></div></div></section>`; },
   accredX: (g, p) => `<section><p class="lead2" style="margin:0">AMCC’s MBBS programme is recognised by the national regulator, awarded by a public university and approved by the government.</p></section>
     <section><h2>Recognition &amp; affiliation</h2><div class="acc2">
       ${[['BM&DC', 'Bangladesh Medical & Dental Council', 'Regulator', 'Accredits the MBBS programme and registers graduates to practise medicine.'], ['BUP', 'Bangladesh University of Professionals', 'Awarding university', 'Awards the MBBS degree to AMCC graduates.'], ['MOHFW', 'Ministry of Health & Family Welfare', 'Government approval', 'Approved the establishment of the college in 2015.']].map(c => `<div><b class="acc2-a">${e(c[0])}</b><div><small>${c[2]}</small><h3>${e(c[1])}</h3><p>${e(c[3])}</p></div></div>`).join('')}</div></section>

@@ -199,3 +199,15 @@
   .fee-tbl th{font-size:11px}
 }
 .fee-tbl tbody td{font-weight:500!important;color:var(--ink)!important}
+
+/* international: prospectus page viewer */
+.pros-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.pros-g a{position:relative;display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:var(--sh-1);aspect-ratio:3/4;transition:transform .18s,box-shadow .18s}
+.pros-g a:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+.pros-g img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pros-g span{position:absolute;right:6px;bottom:6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:rgba(14,42,71,.85);color:#fff;font-size:11.5px;font-weight:600;display:grid;place-items:center}
+@media (max-width:1100px){.pros-g{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:640px){.pros-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.isteps.is5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.isteps.is5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.isteps.is5{grid-template-columns:1fr}}

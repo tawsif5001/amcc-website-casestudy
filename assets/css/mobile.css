@@ -159,3 +159,4 @@
   /* guard against stray 1-2px overflow from full-bleed rows */
   html, body { overflow-x: clip; }
 }
+@media (max-width:640px){.isteps{gap:8px}.isteps li{padding:12px 14px 12px 52px!important;position:relative;min-height:0}.isteps li::before{position:absolute!important;left:14px;top:12px;margin:0!important;width:26px!important;height:26px!important;font-size:12px!important}.isteps li::after{display:none!important}.isteps b{font-size:14.5px}.isteps span{font-size:13px}}

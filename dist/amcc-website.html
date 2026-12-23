@@ -1404,10 +1404,8 @@ a.box:hover,.ncard:hover,.person:hover,.partners a:hover,.lead-c:hover{transform
 
   /* quick links: 3 compact tiles per row, icon + label only */
   .quick { padding-bottom: 20px; }
-  .quick .wrap { grid-template-columns: repeat(3, 1fr) !important; margin-top: -36px; border-radius: 14px; padding: 0; }
-  .quick a { padding: 12px 6px !important; align-items: center; text-align: center; gap: 0; border-right: 1px solid var(--line) !important; border-bottom: 1px solid var(--line) !important; }
-  .quick a:nth-child(3n) { border-right: 0 !important; }
-  .quick a:nth-child(n+4) { border-bottom: 0 !important; }
+  .quick .wrap { grid-template-columns: repeat(3, 1fr) !important; margin-top: -36px; border-radius: 14px; padding: 0; gap: 1px; background: var(--line); }
+  .quick a { padding: 12px 6px !important; align-items: center; text-align: center; gap: 0; border: 0 !important; background: #fff; }
   .quick a .ico { width: 34px; height: 34px; padding: 8px; margin: 0 0 6px; }
   .quick a b { font-size: 12.5px; line-height: 1.25; }
   .quick a span, .quick a::after { display: none; }

@@ -862,6 +862,14 @@ a.box:hover,.ncard:hover,.person:hover,.partners a:hover,.lead-c:hover{transform
 }
 .dhi .credit{position:absolute;right:8px;bottom:8px;z-index:2;font-size:11px;color:#fff;background:rgba(8,26,46,.6);padding:3px 8px;border-radius:999px;text-decoration:none}
 .dhi .credit:hover{background:rgba(8,26,46,.85);color:#fff;text-decoration:none}
+
+/* e-library: online database cards, external-link icon in the top-right corner */
+.box.dbl{position:relative;padding-right:64px}
+.box.dbl .dbl-i{position:absolute;top:20px;right:20px;width:34px;height:34px;border-radius:9px;background:#f3f6fa;color:var(--navy);display:grid;place-items:center;transition:background .15s,color .15s}
+.box.dbl .dbl-i .ico,.box.dbl .dbl-i svg{width:16px;height:16px;margin:0;padding:0;background:none;position:static}
+.box.dbl h3{margin:0 0 6px}
+.box.dbl p{margin:0}
+.box.dbl:hover .dbl-i{background:var(--maroon);color:#fff}
 </style>
 <style>/* ---- A day at AMCC: timeline with photos ---- */
 .dsub{margin:-6px 0 22px}
@@ -1921,7 +1929,7 @@ const SEG = {
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Title</th><th class="hide-s">Author</th><th class="hide-s">Type</th><th>Year</th></tr></thead><tbody>
     ${items.map(i => `<tr data-t="${e(i.type)}" data-s="${e((i.title + ' ' + (i.author || '')).toLowerCase())}"><td>${i.url ? `<a href="${e(i.url)}" target="_blank" rel="noopener">${e(i.title)}</a>` : e(i.title)}${i.shelf ? `<div class="meta">Shelf ${e(i.shelf)}</div>` : ''}</td><td class="hide-s">${e(i.author || '')}</td><td class="hide-s"><span class="tag">${e((L.cats.find(c => c.id === i.type) || { n: i.type }).n)}</span></td><td>${e(i.year || '')}</td></tr>`).join('')}
     </tbody></table></div>${g.compact ? `<p style="margin-top:16px">${moreLink('#/e-library', 'Browse the full e-library')}</p>` : ''}</section>`; },
-  resources: () => `<section><h2>Online databases</h2><div class="grid g2">${D.library.resources.map(r => `<a class="box" href="${e(r[1])}" target="_blank" rel="noopener"><h3>${e(r[0])} ${ic('ext')}</h3><p class="muted">${e(r[2])}</p></a>`).join('')}</div></section>`,
+  resources: () => `<section><h2>Online databases</h2><div class="grid g2">${D.library.resources.map(r => `<a class="box dbl" href="${e(r[1])}" target="_blank" rel="noopener"><span class="dbl-i">${ic('ext')}</span><h3>${e(r[0])}</h3><p class="muted">${e(r[2])}</p></a>`).join('')}</div></section>`,
   journalIssue: (g, p) => { const j = issue(); return `<section><div class="jr"><img src="${e(j.cover)}" alt="Cover: ${e(j.title)} ${e(j.vol)}">
     <div><span class="k">Current issue</span><h2 style="border:0;padding:0">${e(j.title)}</h2>
     <dl class="dl"><dt>Issue</dt><dd>${e(j.vol)}</dd><dt>Published</dt><dd>${e(j.date)}</dd><dt>ISSN</dt><dd>${e(j.issn)}</dd><dt>Status</dt><dd>BMDC approved · Open access</dd></dl>

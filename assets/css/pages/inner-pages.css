@@ -220,3 +220,11 @@
 }
 .dhi .credit{position:absolute;right:8px;bottom:8px;z-index:2;font-size:11px;color:#fff;background:rgba(8,26,46,.6);padding:3px 8px;border-radius:999px;text-decoration:none}
 .dhi .credit:hover{background:rgba(8,26,46,.85);color:#fff;text-decoration:none}
+
+/* e-library: online database cards, external-link icon in the top-right corner */
+.box.dbl{position:relative;padding-right:64px}
+.box.dbl .dbl-i{position:absolute;top:20px;right:20px;width:34px;height:34px;border-radius:9px;background:#f3f6fa;color:var(--navy);display:grid;place-items:center;transition:background .15s,color .15s}
+.box.dbl .dbl-i .ico,.box.dbl .dbl-i svg{width:16px;height:16px;margin:0;padding:0;background:none;position:static}
+.box.dbl h3{margin:0 0 6px}
+.box.dbl p{margin:0}
+.box.dbl:hover .dbl-i{background:var(--maroon);color:#fff}

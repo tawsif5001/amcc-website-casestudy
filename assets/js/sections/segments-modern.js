@@ -43,6 +43,13 @@ Object.assign(SEG, {
       ? `<h3 class="cn-h">Members <span>${list.length}</span></h3><div class="cn-g">${list.map(x => card('Member', x, false)).join('')}</div>`
       : `<div class="cn-g one">${list.map(x => card(role, x, true)).join('')}</div>`).join('')}</section>`;
   },
+  keyContacts: (g, p) => `<section>${sh('College Main', 'Key contacts', 'Call the college office directly. Office hours: ' + e(S.hours.label) + '.')}<div class="fac-g kc-g">${D.keyContacts.map(k => { const q = k.id ? person(k.id) : null; const nm = q ? pname(q) : k.name, po = q ? q.post : k.post, ph = q ? first(q.photo) : k.photo, ql = q ? q.quals : '';
+      return `<div class="fac-c kc-c"><span class="fac-ph">${ph ? `<img src="${e(ph)}" alt="${e(nm)}" loading="lazy">` : ''}</span><span class="fac-b"><small>${e(po)}</small><b>${e(nm)}</b>${ql ? `<span>${e(ql)}</span>` : ''}<a class="kc-ph" href="tel:+88${e(k.phone)}">${ic('phone')} ${e(k.phone.replace(/^(\d{5})/, '$1-'))}</a></span></div>`; }).join('')}</div></section>`,
+  orgChart: (g, p) => `<section>${sh('Structure', 'Organisational chart', 'The structure for Army Medical Colleges run by the Army Welfare Trust (AWT) follows the BM&DC criteria and standards for medical colleges and the practice of recognised colleges, matched to each college’s finances.')}
+    <div class="oc"><a class="oc-img" href="${e(D.organogram.img)}" target="_blank" rel="noopener"><img src="${e(D.organogram.img)}" alt="AMCC organogram" loading="lazy"></a>
+      <div class="oc-t"><span class="k">Organogram</span><b>${e(D.organogram.cap)}</b>
+        <ul class="oc-l"><li>${ic('check')}<span>Staff are recruited in stages, by infrastructure, institutional need, funds and batch size.</span></li><li>${ic('check')}<span>Any permanent or new post needs prior approval from AWT, Education Division.</span></li></ul>
+        <a class="btn btn-o" href="${e(D.organogram.img)}" target="_blank" rel="noopener">View full chart ${ic('ext')}</a></div></div></section>`,
   deptPeople: (g, p) => {
     const l = D.people.filter(x => x.dept === p.dept).sort((a, b) => (a.forder ?? 99) - (b.forder ?? 99));
     return `<section><h2>Faculty</h2>${l.length ? `<p class="muted fac-n">${l.length} ${l.length === 1 ? 'member' : 'members'}</p><div class="fac-g">${l.map((x, i) => `<a class="fac-c${i === 0 ? ' head' : ''}" href="#/staff/${e(x.id)}"><span class="fac-ph">${avatar(x)}</span><span class="fac-b"><small>${e(x.fpost || x.post || '')}</small><b>${e(pname(x))}</b>${x.exp ? `<span>${e(x.exp)}</span>` : ''}</span></a>`).join('')}</div>`
@@ -93,6 +100,7 @@ Object.assign(SEG, {
       <div class="pro-t"><span class="k">Official document</span><h2>AMCC Prospectus ${e(S.admission.session)}</h2><p>Everything a candidate and guardian should know about AMCC in one document: the programme, admission rules, fees, campus life and facilities.</p>
         <div class="pro-m"><span>${ic('file')} PDF</span><span>${ic('globe')} English</span><span>${ic('cal')} Session ${e(S.admission.session)}</span></div>
         <div class="adm3-b"><a class="btn btn-p" href="${e(official(p))}" target="_blank" rel="noopener">Download prospectus ${ic('ext')}</a><a class="adm3-lk" href="${href('admission-process')}">Admission process ${ic('arrow')}</a></div></div></div></section>
+    <section>${sh('Preview', 'Prospectus at a glance', 'The official prospectus of Army Medical College Chattogram. Tap the image to open it full size.')}<a class="pro-img" href="${e(D.prospectusImg)}" target="_blank" rel="noopener"><img src="${e(D.prospectusImg)}" alt="Prospectus of Army Medical College Chattogram" loading="lazy"></a></section>
     <section><h2>What’s inside</h2><ol class="tgrid">${['About AMCC and its vision', 'MBBS curriculum and phases', 'Eligibility and admission rules', 'Fee structure and payment', 'Residential life and code of conduct', 'Facilities and clinical training'].map((t2, k) => `<li><span class="tn">${String(k + 1).padStart(2, '0')}</span><span>${t2}</span></li>`).join('')}</ol></section>
     <section><h2>For guardians</h2><div class="fx-f">
       <div>${ic('users')}<b>Experienced faculty</b><span>Teachers drawn from the Armed Forces Medical Services and civil academia.</span></div>

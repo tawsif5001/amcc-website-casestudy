@@ -102,3 +102,17 @@ window.SITE.councils = {
   P["governing-body"].segments.splice(1, 0, { type: "council", k: "governing-body" });
   P["board-of-trustees"].segments = [{ type: "council", k: "board-of-trustees" }, { type: "officialLink" }];
 })();
+
+/* College Main contacts, organogram, prospectus image (from amcc.edu.bd) */
+(function () {
+  const S = window.SITE, P = S.pages;
+  S.keyContacts = [
+    { id: "ceo", phone: "01769244504" },
+    { id: "principal", phone: "01769244526" },
+    { name: "Md. Arif Ullah", post: "College Secretary", phone: "01769240225", photo: "assets/images/faculty/arif-ullah.jpg" }
+  ];
+  S.organogram = { img: "assets/images/org/organogram.jpg", cap: "Army Medical College (for up to 100 students per batch)" };
+  S.prospectusImg = "assets/images/prospectus/amcc-prospectus.jpg";
+  if (P["college-main"]) P["college-main"].segments.unshift({ type: "keyContacts" });
+  if (P["organogram"]) P["organogram"].segments.splice(1, 0, { type: "orgChart" });
+})();

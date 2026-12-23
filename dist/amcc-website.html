@@ -631,6 +631,14 @@ a.box:hover,.ncard:hover,.person:hover,.partners a:hover,.lead-c:hover{transform
   .dept-g .go{margin-top:2px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.dept-g a:hover .dimg svg,.dept-g a:hover .dimg img{transform:none}}
+
+/* notice list: roomier date block, calm "Notice" tag */
+.nlist a{grid-template-columns:72px 1fr 32px}
+.nd{height:auto;min-height:68px;padding:10px 6px;box-sizing:border-box}
+.nd span{font-size:10.5px;letter-spacing:.04em;white-space:nowrap}
+.tag.notice{background:#eef2f7;color:var(--navy-2,#1d3d5f)}
+.nb .tag{margin-bottom:4px}
+@media (max-width:960px){.nlist a{grid-template-columns:64px 1fr}.nd{min-height:60px;padding:8px 4px}}
 </style>
 <style>/* =========================================================
    Inner pages — modern layer

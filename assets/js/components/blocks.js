@@ -69,7 +69,7 @@ const DIC = {
 const dic = d => `<span class="dico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${DIC[d.id] || ICONS.check}</svg></span>`;
 const deptList = list => `<div class="dept-g">${list.map(d => `<a href="${href(d.id)}"><span class="dimg">${deptArt(d)}</span>${dic(d)}<span class="db"><span class="ph ph-${e(d.cat)}">${e(d.phase)}</span><b>${e(deptTitle(d.id))}</b><small>${e(d.blurb)}</small><span class="go">View department ${ic('arrow')}</span></span></a>`).join('')}</div>`;
 
-const videoGrid = vs => `<div class="grid g3">${vs.map(v => `<div><button class="vid" data-yt="${e(v.id)}" aria-label="Play video: ${e(v.t)}">
+const videoGrid = vs => `<div class="grid g3 vgrid">${vs.map(v => `<div><button class="vid" data-yt="${e(v.id)}" aria-label="Play video: ${e(v.t)}">
   <img src="https://i.ytimg.com/vi/${e(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"><i></i></span></button>
   <div class="vt">${e(v.t)}</div><div class="meta">${e(v.d)}</div></div>`).join('')}</div>`;
 

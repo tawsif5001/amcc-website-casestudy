@@ -50,6 +50,9 @@ Object.assign(SEG, {
       <div class="oc-t"><span class="k">Organogram</span><b>${e(D.organogram.cap)}</b>
         <ul class="oc-l"><li>${ic('check')}<span>Staff are recruited in stages, by infrastructure, institutional need, funds and batch size.</span></li><li>${ic('check')}<span>Any permanent or new post needs prior approval from AWT, Education Division.</span></li></ul>
         <a class="btn btn-o" href="${e(D.organogram.img)}" target="_blank" rel="noopener">View full chart ${ic('ext')}</a></div></div></section>`,
+  aboutHistory: (g, p) => `<section>${sh('Our history', 'From CMH Chattogram to Khillapara', 'Key milestones since the college opened in 2015.')}<ol class="hx">${D.aboutX.history.map(h => `<li><span class="hx-y"><b>${e(h[0])}</b><small>${e(h[1])}</small></span><span class="hx-b"><b>${e(h[2])}</b><span>${e(h[3])}</span></span></li>`).join('')}</ol></section>`,
+  aboutGoals: (g, p) => `<section>${sh('Objectives', 'What the college sets out to do')}<ol class="tgrid hx-o">${D.aboutX.objectives.map((t2, k) => `<li><span class="tn">${String(k + 1).padStart(2, '0')}</span><span>${e(t2)}</span></li>`).join('')}</ol></section>
+    <section>${sh('Core values', 'What we stand for')}<div class="fx-f hx-v">${D.aboutX.values.map(v => `<div>${ic(v[0])}<b>${e(v[1])}</b><span>${e(v[2])}</span></div>`).join('')}</div></section>`,
   deptPeople: (g, p) => {
     const l = D.people.filter(x => x.dept === p.dept).sort((a, b) => (a.forder ?? 99) - (b.forder ?? 99));
     return `<section><h2>Faculty</h2>${l.length ? `<p class="muted fac-n">${l.length} ${l.length === 1 ? 'member' : 'members'}</p><div class="fac-g">${l.map((x, i) => `<a class="fac-c${i === 0 ? ' head' : ''}" href="#/staff/${e(x.id)}"><span class="fac-ph">${avatar(x)}</span><span class="fac-b"><small>${e(x.fpost || x.post || '')}</small><b>${e(pname(x))}</b>${x.exp ? `<span>${e(x.exp)}</span>` : ''}</span></a>`).join('')}</div>`

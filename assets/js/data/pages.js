@@ -116,3 +116,31 @@ window.SITE.councils = {
   if (P["college-main"]) P["college-main"].segments.unshift({ type: "keyContacts" });
   if (P["organogram"]) P["organogram"].segments.splice(1, 0, { type: "orgChart" });
 })();
+
+/* About: history, objectives, core values (from amcc.edu.bd/about) */
+(function () {
+  const S = window.SITE, P = S.pages;
+  S.aboutX = {
+    history: [
+      ["2015", "10 January", "Inauguration", "The Honourable Prime Minister inaugurated the college at a temporary site in Combined Military Hospital (CMH) Chattogram, sanctioned by the Ministry of Health and Family Welfare."],
+      ["2015", "11 January", "First classes", "Academic activities began with 60 students and 13 faculty members."],
+      ["BUP", "Affiliation", "Degree from BUP", "The college is affiliated with the Bangladesh University of Professionals, which confers the MBBS degree. It is accredited by BM&DC."],
+      ["2020", "January", "First graduates", "The first batch (session 2014–15) completed the MBBS programme. Since then 50 students have been admitted each year."],
+      ["Today", "Khillapara", "Permanent campus", "The college has moved to its own campus at Khillapara beside the Bhatiary–Hathazari link road, with a 500-bed teaching hospital under construction."]
+    ],
+    objectives: [
+      "Teach the medical sciences graduates need to give preventive and curative health care to the people of Bangladesh.",
+      "Produce disciplined, self-motivated and dedicated doctors who show kindness, patience, compassion and devotion to duty.",
+      "Build students who are physically and mentally fit, morally and ethically upright and professionally dedicated, able to serve in difficult conditions at home and abroad.",
+      "Develop strong character, a sense of righteousness and a desire to serve suffering humanity.",
+      "Prepare and inspire graduates to join the National Health Service and the Army Medical Corps."
+    ],
+    values: [
+      ["shield", "Integrity", "The highest ethical and moral responsibility."],
+      ["target", "Discipline", "Firm discipline in all activities."],
+      ["award", "Creativity", "Creativity in every sphere of work and study."],
+      ["heart", "Commitment", "Leadership in medical education and health care."]
+    ]
+  };
+  if (P.about) P.about.segments.splice(1, 0, { type: "aboutHistory" }, { type: "aboutGoals" });
+})();

@@ -1,0 +1,18 @@
+/* faint blurred Chattogram hills behind "who we are" */
+.hillbg{position:relative;overflow:hidden}
+.hillbg::before{content:"";position:absolute;inset:0;background:var(--hill) center 55%/cover no-repeat;opacity:.28;filter:saturate(.85);pointer-events:none}
+.hillbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg-2,#f5f7fa) 0%,rgba(245,247,250,.35) 35%,rgba(245,247,250,.35) 75%,var(--bg-2,#f5f7fa) 100%);pointer-events:none}
+.hillbg>.wrap{position:relative;z-index:1}
+
+.campbg::before{opacity:.12;filter:grayscale(1);background-position:center 40%}
+/* glass stats on hill bg */
+.hillbg .stats:not(.dark){background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 32px rgba(14,42,71,.08),inset 0 1px 0 rgba(255,255,255,.9)}
+.hillbg .stats:not(.dark)>div{border-color:rgba(14,42,71,.08)!important;background:transparent}
+.hillbg .stats:not(.dark) .sic{background:rgba(255,255,255,.7)}
+.hillbg .stats:not(.dark)>div:hover .sic{background:var(--navy);color:#fff}
+.hillbg .stats:not(.dark){border:0;box-shadow:0 10px 30px rgba(14,42,71,.06)}
+.campbg::before{background-size:min(1000px,95%) auto;background-position:center 85%;opacity:.14}
+.campbg::before{background-size:cover;background-position:center 45%;opacity:.13}
+.campbg::before{opacity:.24}
+.campbg::after{background:linear-gradient(180deg,var(--bg-2,#f5f7fa) 0%,rgba(245,247,250,.2) 30%,rgba(245,247,250,.2) 80%,var(--bg-2,#f5f7fa) 100%)}
+.campbg::before{filter:none}

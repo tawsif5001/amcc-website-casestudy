@@ -1,0 +1,31 @@
+/* Army Medical College Chattogram — institutional stylesheet */
+:root{
+  --navy:#0e2a47; --navy-2:#163a5f; --navy-9:#081a2e;
+  --maroon:#8a1c2b; --maroon-2:#6e1522;
+  --green:#1e6a44;
+  --ink:#1b2430; --ink-2:#4a5565; --ink-3:#6b7684;
+  --line:#e1e5ea; --line-2:#eef1f4;
+  --bg:#ffffff; --bg-2:#f5f7f9; --bg-3:#eef2f6;
+  --radius:6px;
+  --wrap:1200px;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --fb:"Noto Sans Bengali","Inter",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;font-family:var(--f);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--navy-2);text-decoration:none}
+a:hover{color:var(--maroon);text-decoration:underline}
+h1,h2,h3,h4{line-height:1.25;color:var(--navy);margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(1.75rem,3vw,2.5rem)}
+h2{font-size:clamp(1.4rem,2.2vw,1.875rem)}
+h3{font-size:1.125rem}
+p{margin:0 0 1em}
+.bn{font-family:var(--fb)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.ico{width:16px;height:16px;flex:none;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

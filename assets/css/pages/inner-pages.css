@@ -228,3 +228,20 @@
 .box.dbl h3{margin:0 0 6px}
 .box.dbl p{margin:0}
 .box.dbl:hover .dbl-i{background:var(--maroon);color:#fff}
+
+/* ---- governing body / board of trustees composition ---- */
+.cn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.cn-g.one{grid-template-columns:1fr}
+.cn-c{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-1)}
+.cn-c.lead{border-left:3px solid var(--maroon)}
+.cn-i{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#f3f6fa;color:var(--navy);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.cn-c.lead .cn-i{background:var(--navy);color:#fff}
+.cn-i .ico{width:17px;height:17px}
+.cn-b{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cn-b small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--maroon)}
+.cn-b b{font-size:15.5px;color:var(--navy);line-height:1.35}
+.cn-b em{font-style:normal;font-size:12.5px;color:var(--ink-3)}
+.cn-b span{font-size:14px;color:var(--ink-2);line-height:1.5}
+.cn-h{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--navy);margin:22px 0 12px}
+.cn-h span{font-size:12px;font-weight:600;color:var(--ink-3);background:#eef2f7;border-radius:999px;padding:1px 9px}
+@media (max-width:640px){.cn-g{grid-template-columns:1fr;gap:8px}.cn-c{padding:12px 14px;gap:12px}.cn-i{flex-basis:32px;height:32px}.cn-b b{font-size:14.5px}.cn-b span{font-size:13px}}

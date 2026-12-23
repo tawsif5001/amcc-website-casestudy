@@ -58,3 +58,47 @@ window.SITE.intlAdm = {
   ],
   prospectus: ["assets/images/prospectus/intl-01.jpg", "assets/images/prospectus/intl-02.jpg", "assets/images/prospectus/intl-03.jpg", "assets/images/prospectus/intl-04.jpg", "assets/images/prospectus/intl-05.jpg", "assets/images/prospectus/intl-06.jpg", "assets/images/prospectus/intl-07.jpg", "assets/images/prospectus/intl-08.jpg", "assets/images/prospectus/intl-09.jpg", "assets/images/prospectus/intl-10.jpg", "assets/images/prospectus/intl-11.jpg", "assets/images/prospectus/intl-12.jpg", "assets/images/prospectus/intl-13.jpg", "assets/images/prospectus/intl-14.jpg"]
 };
+
+/* governance composition (as published on amcc.edu.bd/governing-body and /board-of-trustees) */
+window.SITE.councils = {
+  "governing-body": {
+    title: "Composition of the Governing Body",
+    groups: [
+      ["Chairman", [["General Officer Commanding", "24 Infantry Division & Area Commander, Chattogram Area"]]],
+      ["Members", [
+        ["Station Commander", "Station Headquarters Chattogram"],
+        ["Commandant", "CMH Chattogram"],
+        ["Colonel Admin", "Chattogram Area"],
+        ["Dean", "Faculty of Medical Studies, BUP"],
+        ["Representative", "Welfare and Rehabilitation"],
+        ["Representative", "Army Welfare Trust (Education Division)"],
+        ["Joint Secretary (Planning)", "Representative, Ministry of Health and Family Welfare"],
+        ["Representative", "Directorate of Health Education"],
+        ["Principal", "Chattogram Medical College"],
+        ["Principal", "Army Medical College Chattogram"]
+      ]],
+      ["Member Secretary", [["Chief Executive Officer", "Army Medical College Chattogram"]]]
+    ]
+  },
+  "board-of-trustees": {
+    title: "Composition of the Board of Trustees",
+    groups: [
+      ["Chairman", [["General Waker-Uz-Zaman", "Chief of Army Staff, Bangladesh Army", "SBP, OSP, SGP, psc"]]],
+      ["Vice Chairman", [["Maj Gen Md Masudur Rahman", "Adjutant General, Bangladesh Army", "ndc, psc"]]],
+      ["Members", [
+        ["Maj Gen Sajedur Rahman", "Military Secretary, Bangladesh Army", "ndc, psc"],
+        ["Maj Gen Mir Mushfiqur Rahman", "GOC, 24 Infantry Division & Area Commander, Chattogram Area", "BSP, SUP, ndc, psc"],
+        ["Maj Gen Md Mahbub-ul-Alom", "Vice Chancellor, BUP", "BSP, ndc, afwc, psc, MPhil, PhD"],
+        ["Maj Gen Mohammad Yousuf", "Commandant, AFMC", "FCPS (Physical Medicine)"],
+        ["Managing Director", "Army Welfare Trust", ""],
+        ["Brig Gen Neelima Akhter", "Director, DMS", "SGP, MMED, MPhil, MPH"],
+        ["Brig Gen Md Sajjad Hossaine", "Director, Welfare and Rehabilitation", "ndc, afwc, psc"]
+      ]],
+      ["Member Secretary", [["Brig Gen S M Golam Ambia (Retd)", "Director, Education Division, Army Welfare Trust", "afwc, psc"]]]
+    ]
+  }
+};
+(function () { const P = window.SITE.pages;
+  P["governing-body"].segments.splice(1, 0, { type: "council", k: "governing-body" });
+  P["board-of-trustees"].segments = [{ type: "council", k: "board-of-trustees" }, { type: "officialLink" }];
+})();

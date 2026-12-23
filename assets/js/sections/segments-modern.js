@@ -37,6 +37,12 @@ Object.assign(SEG, {
     return `<section class="dh2"><div class="dh2i">${deptArt(d)}<div class="dh2o">${dic(d)}<span class="ph ph-${e(d.cat)}">${e(d.phase)}</span><p>${e(d.blurb)}</p></div>${d.imgCredit ? `<a class="credit" href="${e(d.imgCredit.url)}" target="_blank" rel="noopener">Photo: ${e(d.imgCredit.by)} · ${e(d.imgCredit.lic)}</a>` : ''}</div>
       <div class="dstrip"><div>${ic('cal')}<span><small>Phase</small><b>${e(d.phase)}</b></span></div><div>${ic('cap')}<span><small>Examination</small><b>${e(x.exam || '—')}</b></span></div><div>${ic('building')}<span><small>Teaching facilities</small><b>${e(d.where)}</b></span></div><div>${ic('users')}<span><small>${d.head ? 'Head of department' : 'Faculty'}</small><b>${e(d.head || (nf ? nf + (nf === 1 ? ' member' : ' members') : 'To be announced'))}</b></span></div></div></section>
       ${x.about ? `<section><h2>About the department</h2><div class="dabout"><p class="lead2">${e(x.about)}</p></div></section>` : ''}`; },
+  council: g => { const c = D.councils[g.k]; let n = 0;
+    const card = (role, x, lead) => `<div class="cn-c${lead ? ' lead' : ''}"><span class="cn-i">${lead ? ic(role === 'Member Secretary' ? 'file' : 'award') : String(++n).padStart(2, '0')}</span><span class="cn-b"><small>${e(role)}</small><b>${e(x[0])}</b>${x[2] ? `<em>${e(x[2])}</em>` : ''}<span>${e(x[1])}</span></span></div>`;
+    return `<section><h2>${e(c.title)}</h2>${c.groups.map(([role, list]) => role === 'Members'
+      ? `<h3 class="cn-h">Members <span>${list.length}</span></h3><div class="cn-g">${list.map(x => card('Member', x, false)).join('')}</div>`
+      : `<div class="cn-g one">${list.map(x => card(role, x, true)).join('')}</div>`).join('')}</section>`;
+  },
   deptPeople: (g, p) => {
     const l = D.people.filter(x => x.dept === p.dept).sort((a, b) => (a.forder ?? 99) - (b.forder ?? 99));
     return `<section><h2>Faculty</h2>${l.length ? `<p class="muted fac-n">${l.length} ${l.length === 1 ? 'member' : 'members'}</p><div class="fac-g">${l.map((x, i) => `<a class="fac-c${i === 0 ? ' head' : ''}" href="#/staff/${e(x.id)}"><span class="fac-ph">${avatar(x)}</span><span class="fac-b"><small>${e(x.fpost || x.post || '')}</small><b>${e(pname(x))}</b>${x.exp ? `<span>${e(x.exp)}</span>` : ''}</span></a>`).join('')}</div>`

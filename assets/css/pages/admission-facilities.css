@@ -150,3 +150,52 @@
 .outc .on{position:static;display:block;font-size:28px;font-weight:700;color:var(--maroon);margin-bottom:10px;letter-spacing:-.02em}
 .outc b{font-weight:500;color:var(--ink);font-size:15.5px;line-height:1.55}
 @media (max-width:960px){.outc li{border-left:0;padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:48px minmax(0,1fr);align-items:baseline}.outc li:first-child{border-top:0}.outc .on{font-size:22px;margin:0}}
+
+/* ---- fee pages: summary, schedule table, bank details, agent ---- */
+.fee-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--sh-1)}
+.fee-sum>div{padding:20px 22px}
+.fee-sum>div+div{border-left:1px solid var(--line)}
+.fee-sum small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.fee-sum b{display:block;font-size:24px;color:var(--navy);margin-top:4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.fee-sum b span{font-size:14px;font-weight:500;color:var(--ink-3)}
+.fee-tbl th.num,.fee-tbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fee-tbl tfoot td{font-weight:700;color:var(--navy);background:#f6f8fb;border-bottom:0;border-top:2px solid var(--navy)}
+.fee-note{font-size:13px;color:var(--ink-3);margin:10px 0 0}
+.fee-cov{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.fee-cov li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;color:var(--ink)}
+.fee-cov .ico{width:14px;height:14px;color:var(--navy)}
+.fee-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.fee-bank>div{padding:14px 18px;border-bottom:1px solid var(--line)}
+.fee-bank>div:nth-child(odd){border-right:1px solid var(--line)}
+.fee-bank>div:nth-last-child(-n+2):nth-child(odd),.fee-bank>div:last-child{border-bottom:0}
+.fee-bank dt{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.fee-bank dd{margin:3px 0 0;font-weight:600;color:var(--ink)}
+.fee-bank .mono{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.fee-ag{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fee-ag>div:first-child{display:flex;flex-direction:column;gap:4px;max-width:520px}
+.fee-ag b{color:var(--navy);font-size:16px}
+.fee-ag span{font-size:14px;color:var(--ink-2)}
+.fee-ag-c{display:flex;flex-direction:column;gap:8px}
+.fee-ag-c a{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);font-size:14.5px}
+.fee-ag-c .ico{width:16px;height:16px;color:var(--maroon)}
+@media (max-width:640px){
+  .fee-sum{grid-template-columns:1fr}
+  .fee-sum>div{padding:12px 16px}
+  .fee-sum>div+div{border-left:0;border-top:1px solid var(--line)}
+  .fee-sum b{font-size:19px}
+  .fee-bank{grid-template-columns:1fr}
+  .fee-bank>div{border-right:0!important;border-bottom:1px solid var(--line)!important;padding:11px 14px}
+  .fee-bank>div:last-child{border-bottom:0!important}
+  .fee-ag{padding:16px}
+  .fee-tbl tfoot td:empty{display:none}
+}
+
+.fee-tbl .hs{display:none}
+@media (max-width:640px){
+  .fee-tbl .hl{display:none}
+  .fee-tbl .hs{display:inline}
+  .fee-tbl .hide-m{display:none}
+  .fee-tbl th,.fee-tbl td{padding:10px 12px;font-size:13.5px}
+  .fee-tbl th{font-size:11px}
+}
+.fee-tbl tbody td{font-weight:500!important;color:var(--ink)!important}

@@ -68,7 +68,7 @@ The scripts are classic `<script>` files, so the site also works when opened str
 python tools/build-single-file.py
 ```
 
-This writes `dist/amcc-website.html` with all CSS, JS and images inlined, for sharing as one file.
+This writes `dist/amcc-website.html` with all CSS, JS and images inlined, for sharing as one file. A ready-built copy is committed in `dist/`; rebuild it after any change.
 
 ## Image guidelines
 

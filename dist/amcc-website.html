@@ -1757,6 +1757,20 @@ a.box{display:flex;flex-direction:column}
 .nlist a{grid-template-columns:72px 1fr!important}
 @media (max-width:960px){.nlist a{grid-template-columns:64px 1fr!important}}
 @media (max-width:640px){.nlist a{grid-template-columns:54px 1fr!important}}
+/* news page, mobile */
+@media (max-width:640px){
+  .nfeat+.grid{margin-top:14px!important;gap:14px!important}
+  .nfeat .nfi{display:block;aspect-ratio:16/9;overflow:hidden}
+  .nfeat .nfi img{width:100%;height:100%;object-fit:cover}
+  .nfb{padding:16px!important;gap:6px!important}
+  .nfb b{font-size:calc(16.5px * var(--fs))!important;line-height:1.35}
+  .nfb .nx{font-size:calc(13.5px * var(--fs));color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ncard .b{padding:14px 16px 16px!important}
+  .ncard h3{font-size:calc(15.5px * var(--fs))!important;line-height:1.35;margin:4px 0 6px!important}
+  .ncard p{font-size:calc(13.5px * var(--fs))!important;-webkit-line-clamp:2!important}
+  .ncard .ni .tag{left:10px;top:10px}
+  .ncard:hover,.nfeat:hover{transform:none}
+}
 </style>
 </head>
 <body>

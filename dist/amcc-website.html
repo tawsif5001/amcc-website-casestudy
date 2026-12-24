@@ -1865,6 +1865,9 @@ body{font-family:var(--f);letter-spacing:.005em}
 #app .ticks li,#app .doff-l li,#app .acc2-l li,#app .oc-l li,#app .doff-c li{position:relative;display:block!important;padding:4px 0 4px 18px!important;line-height:1.75!important}
 #app .ticks li>.ico,#app .doff-l li>.ico,#app .acc2-l li>.ico,#app .oc-l li>.ico{display:none!important}
 #app .ticks li::before,#app .doff-l li::before,#app .acc2-l li::before,#app .oc-l li::before,#app .doff-c li::before{content:""!important;position:absolute;left:2px;top:calc(4px + .875em);width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--maroon);opacity:.8;transform:none!important}
+/* fee summary: values aligned on one line even if a label wraps */
+.fee-sum>div{display:flex!important;flex-direction:column;justify-content:space-between;gap:8px}
+.fee-sum>div>b{margin-top:auto}
 </style>
 </head>
 <body>

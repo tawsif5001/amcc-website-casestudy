@@ -197,3 +197,11 @@ body{font-family:var(--f);letter-spacing:.005em}
 @keyframes hslFade{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hsl span{animation:none}.hsl span:first-child{opacity:1}}
 .quick .wrap{z-index:5}
+/* mobile hero: show photo, more breathing room above quick bar */
+@media (max-width:640px){
+  .hero-sl::before{background:linear-gradient(180deg,rgba(8,26,46,.55) 0%,rgba(8,26,46,.72) 45%,rgba(8,26,46,.9) 100%)!important}
+  .hero-sl .wrap{padding:44px 16px 92px!important}
+  .hero-sl h1{font-size:calc(30px * var(--fs))!important;line-height:1.15}
+  .hero-sl .wrap>p,.hero-sl p{font-size:calc(14.5px * var(--fs));line-height:1.65!important;text-align:left!important}
+  .hsl span{background-position:center 35%}
+}

@@ -103,3 +103,18 @@ a.box{display:flex;flex-direction:column}
 .acc2-a{display:flex;align-items:center;height:64px}
 .acc2-a img{max-height:64px;max-width:100%;width:auto;object-fit:contain}
 @media (max-width:640px){.acc2>div{grid-template-columns:1fr!important;gap:10px}.acc2-a{height:52px}.acc2-a img{max-height:52px}}
+/* department faculty: PC 3 per row x 3 rows, phone 2 per row x 2 rows, rest behind See more */
+.fac-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.fac-more{display:none;margin:18px auto 0}
+.fac-g.lim>.fac-c:nth-child(n+10){display:none}
+.fac-more.m-t{display:flex}
+@media (max-width:640px){
+  .fac-g{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .fac-c{flex-direction:column!important;align-items:stretch!important}
+  .fac-ph{flex:none!important;width:100%!important;height:auto!important;aspect-ratio:4/5!important}
+  .fac-g.lim>.fac-c:nth-child(n+5){display:none}
+  .fac-more{display:flex!important;width:100%;justify-content:center}
+}
+/* faculty cards: name first, designation below */
+.fac-b b{display:block;margin-bottom:3px}
+.fac-b small{display:block}

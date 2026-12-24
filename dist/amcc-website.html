@@ -1801,6 +1801,60 @@ a.box{display:flex;flex-direction:column}
 /* faculty cards: name first, designation below */
 .fac-b b{display:block;margin-bottom:3px}
 .fac-b small{display:block}
+/* department: official description, list and facilities */
+.doff{max-width:760px}
+.doff .doff-p{color:#2f3a45;font-size:calc(15.5px * var(--fs));line-height:1.8;margin:0 0 14px}
+.doff .doff-p:last-child{margin-bottom:0}
+.doff-l{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;max-width:760px}
+.doff-l li{display:flex;gap:10px;align-items:flex-start;color:#2f3a45;line-height:1.6}
+.doff-l .ico{flex:none;width:18px;height:18px;color:var(--maroon);margin-top:3px}
+.doff-f{display:grid;gap:0;margin-top:26px;max-width:760px;border-top:1px solid var(--line)}
+.doff-f>div{padding:18px 0;border-bottom:1px solid var(--line)}
+.doff-f h3{font-size:calc(15px * var(--fs));color:var(--navy);margin:0 0 10px}
+.doff-f p{margin:0;color:#2f3a45;font-size:calc(15px * var(--fs));line-height:1.75}
+.doff-c{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.doff-c li{padding:6px 12px;border-radius:999px;background:var(--bg-2,#f3f6fa);border:1px solid var(--line);font-size:calc(13.5px * var(--fs));color:#2f3a45;line-height:1.3}
+@media (max-width:640px){.doff .doff-p,.doff-f p{font-size:calc(14.5px * var(--fs));line-height:1.7}.doff-c li{font-size:calc(12.5px * var(--fs));padding:5px 10px}}
+/* department description: justified text */
+.doff .doff-p,.doff-f p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+/* facilities: light spec-sheet rows */
+.doff-f{display:block!important;margin:28px 0 0!important;max-width:760px;border-top:1px solid var(--line)}
+.doff-f>div{display:grid!important;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:16px 0!important;border-bottom:1px solid var(--line);border-top:0!important;border-radius:0;background:none!important;box-shadow:none!important}
+.doff-f dt{display:flex;align-items:center;gap:8px;margin:0;font-size:calc(12px * var(--fs));font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#6b7785);line-height:1.5;padding-top:2px}
+.doff-f dt .ico{flex:none;width:16px;height:16px;color:var(--maroon);opacity:.85}
+.doff-f dd{margin:0}
+.doff-f p{margin:0;color:#2f3a45;font-size:calc(15px * var(--fs));line-height:1.7;text-align:left!important}
+.doff-c{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0}
+.doff-c li{display:inline;padding:0!important;border:0!important;background:none!important;border-radius:0!important;font-size:calc(15px * var(--fs))!important;color:#2f3a45;line-height:1.7}
+.doff-c li::before{content:none!important}
+.doff-c li:not(:last-child)::after{content:"\00b7";margin:0 10px;color:#b3bcc6}
+.doff-c .n{color:var(--ink-3,#6b7785);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.doff-f>div{grid-template-columns:1fr;gap:6px;padding:14px 0!important}.doff-f p,.doff-c li{font-size:calc(14.5px * var(--fs))!important}}
+.doff-f dt{align-self:start}
+/* what students learn: icon instead of number */
+.tgrid .tn.ti{display:grid;place-items:center;background:#f8eef0!important;color:var(--maroon)!important}
+.tgrid li:nth-child(2n) .tn.ti{background:#eaf0f7!important;color:var(--navy)!important}
+.tgrid .tn.ti .ico{width:20px;height:20px}
+/* department sections: lighter, modern surfaces (no boxed borders) */
+.tgrid{gap:10px!important}
+.tgrid li{background:#f6f8fb!important;border:1px solid transparent!important;border-radius:14px!important;padding:14px 16px!important;box-shadow:none!important;transition:background .2s,border-color .2s!important}
+.tgrid li:hover{background:#fff!important;border-color:#e2e8f0!important;transform:none!important;box-shadow:0 8px 24px -18px rgba(14,42,71,.35)!important}
+.tgrid .tn.ti{width:36px!important;height:36px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 2px rgba(14,42,71,.08)}
+.tgrid li:nth-child(2n) .tn.ti{background:#fff!important}
+.tgrid li span:last-child{font-weight:500;color:#1f2d3d}
+.mgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.mgrid>div{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:12px!important;padding:14px 16px!important;background:#f6f8fb!important;border:1px solid transparent!important;border-radius:14px!important;box-shadow:none!important;min-height:0!important}
+.mgrid>div .ico{flex:none;width:20px!important;height:20px!important;margin:0!important;color:var(--maroon)}
+.mgrid>div:nth-child(2n) .ico{color:var(--navy)}
+.mgrid>div b{font-weight:500!important;color:#1f2d3d!important;font-size:calc(15px * var(--fs))!important}
+@media (max-width:640px){.tgrid,.mgrid{grid-template-columns:1fr!important}}
+/* facility lists: two-column bullet list */
+.doff-c{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px!important}
+.doff-c li{display:flex!important;align-items:baseline;gap:10px;line-height:1.55!important}
+.doff-c li:not(:last-child)::after{content:none!important}
+.doff-c li::before{content:""!important;flex:none;width:5px;height:5px;border-radius:50%;background:var(--maroon);opacity:.75;transform:translateY(-3px)}
+@media (max-width:640px){.doff-c{grid-template-columns:1fr}}
+.doff-f p{text-align:justify!important;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
 </style>
 </head>
 <body>
@@ -1810,11 +1864,11 @@ a.box{display:flex;flex-direction:column}
 </script>
 <script>/* extra department detail (general MBBS curriculum content) */
 window.SITE.deptX = {
-  "anatomy": {"exam": "First Professional MBBS", "about": "Anatomy is where medical training begins. Students study the structure of the human body at every level, from gross anatomy in the dissection hall to cells and tissues under the microscope, together with embryology, genetics and neuroanatomy.", "methods": [["users","Lectures & tutorials"],["bone","Cadaver dissection"],["microscope","Histology practicals"],["book","Museum & models"]], "outcomes": ["Describe the normal structure of the body by region and system", "Relate anatomy to clinical examination and imaging", "Identify tissues and organs under the microscope"]},
-  "physiology": {"exam": "First Professional MBBS", "about": "Physiology explains how the body works: how cells, organs and systems function and how they keep the internal environment stable. It is the foundation for understanding disease, drugs and clinical signs.", "methods": [["users","Lectures & tutorials"],["heart","Experimental practicals"],["microscope","Haematology lab"],["check","Clinical correlation"]], "outcomes": ["Explain the normal function of each body system", "Perform basic physiological and haematological tests", "Link altered function to symptoms and signs"]},
-  "biochemistry": {"exam": "First Professional MBBS", "about": "Biochemistry covers the chemistry of life: metabolism, enzymes, nutrition, molecular biology and genetics. Students learn how biochemical changes underlie disease and how laboratory tests are used in diagnosis.", "methods": [["users","Lectures & tutorials"],["flask","Laboratory practicals"],["chart","Clinical case analysis"],["book","Integrated teaching"]], "outcomes": ["Explain the major metabolic pathways and their control", "Interpret common clinical biochemistry reports", "Relate nutrition and genetics to health and disease"]},
-  "pharmacology": {"exam": "Second Professional MBBS", "about": "Pharmacology and Therapeutics teaches how drugs act on the body and how the body handles drugs. The emphasis is on rational, safe and cost-effective prescribing.", "methods": [["users","Lectures & tutorials"],["flask","Experimental pharmacology"],["pdf","Prescription writing"],["check","Case-based learning"]], "outcomes": ["Explain mechanisms, uses and adverse effects of essential drugs", "Write a safe and rational prescription", "Recognise drug interactions and adverse reactions"]},
-  "forensic-medicine": {"exam": "Second Professional MBBS", "about": "Forensic Medicine and Toxicology is where medicine meets the law. Students learn medico-legal procedures, injury and post-mortem examination, toxicology, and the ethical and legal duties of a doctor.", "methods": [["users","Lectures & tutorials"],["scale","Medico-legal practicals"],["flask","Toxicology demonstrations"],["book","Museum specimens"]], "outcomes": ["Prepare medico-legal reports and certificates", "Describe injuries and common poisonings", "Understand medical ethics, consent and the law"]},
+  "anatomy": {"official": {"p": ["Human anatomy is the science of studying and understanding the structure and organization of the body. It is a practical, applied science that forms the basis for the practice of medicine. The art of medicine requires a strong foundation in the basic medical sciences, and anatomy is a key stone in that foundation. Multiple individual subjects (not the chapter of a single book) like gross anatomy, neuroanatomy, histology, embryology, radiological anatomy, living anatomy, functional anatomy, general anatomy, molecular biology, genetics and clinical anatomy etc. are actually accumulated under the umbrella of Anatomy."], "li": [], "facts": [["Training and Learning Facilities", "The department has all the requisite training lab facilities like histology lab and anatomy museum. The labs are equipped with all modern training aids, models, charts and cadavers."]]}, "exam": "First Professional MBBS", "about": "Anatomy is where medical training begins. Students study the structure of the human body at every level, from gross anatomy in the dissection hall to cells and tissues under the microscope, together with embryology, genetics and neuroanatomy.", "methods": [["users","Lectures & tutorials"],["bone","Cadaver dissection"],["microscope","Histology practicals"],["book","Museum & models"]], "outcomes": ["Describe the normal structure of the body by region and system", "Relate anatomy to clinical examination and imaging", "Identify tissues and organs under the microscope"]},
+  "physiology": {"official": {"p": ["The Department of Physiology is entrusted to teach Medical Physiology in 03 terms during first one and half year of MBBS course. The aim of teaching Physiology is to make medical cadets understand the normal functions of human body, the homeostatic mechanisms and also the physical and chemical factors that are responsible for origin, development and progression of life.", "At the end of the course the medical cadets will be able to know the normal functions of different structures of human body and will attain knowledge and skill to proceed to higher studies and research in the field of medical science.", "Total allocation of teaching hours for the subject in pre-clinical course is 340 hours, of those 240 hours are for lectures and tutorial classes and the rest 100 hours for attaining practical skills."], "li": [], "facts": [["Facilities", "Laboratory, Tutorial room, Lecture Hall"]]}, "exam": "First Professional MBBS", "about": "Physiology explains how the body works: how cells, organs and systems function and how they keep the internal environment stable. It is the foundation for understanding disease, drugs and clinical signs.", "methods": [["users","Lectures & tutorials"],["heart","Experimental practicals"],["microscope","Haematology lab"],["check","Clinical correlation"]], "outcomes": ["Explain the normal function of each body system", "Perform basic physiological and haematological tests", "Link altered function to symptoms and signs"]},
+  "biochemistry": {"official": {"p": ["Department of Biochemistry at Army Medical College Chattogram is an excellent place for teaching and learning Medical Biochemistry for the MBBS students following the latest BMDC guidelines. The Department is enriched with experienced teachers and staffs. The faculty is well-equipped with all the necessary systems and facilities to enable the students to acquire competencies to:"], "li": ["Demonstrate basic knowledge on major biomolecules, enzymes, hormones, and nutrients and off fundamental chemical principles involved in body mechanism upon which life process depends", "Demonstrate skills in performing and interpreting Bio-chemistry laboratory tests and procedures with emphasis on those used in Bangladesh", "Demonstrate skills in using the modern biochemical appliances", "Equip themselves with requisite knowledge for higher studies and research", "Develop sound attitude towards the need for continuing self education."], "facts": [["Facilities", "Air-conditioned Lecture Hall, Tutorial Room, Biochemistry Laboratory, Reference Library"], ["Teaching and Learning Materials", "Multimedia projector, Computer with Printer, Video clip & player, Audio clip & player, Sound system, White board & pen, Charts/models, Photographs & specimens, Study guide and manuals, Colorimeter, Urinometer, Centrifuge machine, Weighing scales, Lab freezer & refrigerator, Reagents, Laboratory glasswares, Apparatus trays, Test-tube racks, Thermostatic water baths, Spirit lamp, Clinical thermometers, Pipettes& micropipettes, Blood collection equipment."]]}, "exam": "First Professional MBBS", "about": "Biochemistry covers the chemistry of life: metabolism, enzymes, nutrition, molecular biology and genetics. Students learn how biochemical changes underlie disease and how laboratory tests are used in diagnosis.", "methods": [["users","Lectures & tutorials"],["flask","Laboratory practicals"],["chart","Clinical case analysis"],["book","Integrated teaching"]], "outcomes": ["Explain the major metabolic pathways and their control", "Interpret common clinical biochemistry reports", "Relate nutrition and genetics to health and disease"]},
+  "pharmacology": {"official": {"p": ["Pharmacology and therapeutics is the branch of science which deals drug. The student studied pharmacology and therapeutics at 4th year (phase III) of their MBBS course. The department of pharmacology and therapeutics of fully established and well equipped Department. All of its teachers are knowledgeable and well experienced. It has also experienced Medical Technologist, lab assistant. It has required number of classrooms, tutorial rooms &Laboratory with adequate laboratory equipment."], "li": [], "facts": [["Facilities", "The department has a wide tutorial room with all of the essential equipment and furniture, as well as a well-equipped laboratory where various drug experiments can be conducted. A computer, printer, and other required logistics are also available in the Department’s office. Professors and associate professors have their own rooms, whereas lecturers have a shared room."], ["Lab Instrument", "Analytical Balance-1 p, Water bath – 1, Blood pressure machine – 2 p, Different Glass ware instruments, Bekar- 10p, Measuring cylinder 500 – 10 p, Bottale 500 Ml- 10 p, Measuring cylinder 250 ml- 10p, Amber bottale- 10 p, Vollimatric flask 250 ml- 10 p, Vollimatric Flask 500 ml- 10 p, Conical Flask 500 ml- 10"]]}, "exam": "Second Professional MBBS", "about": "Pharmacology and Therapeutics teaches how drugs act on the body and how the body handles drugs. The emphasis is on rational, safe and cost-effective prescribing.", "methods": [["users","Lectures & tutorials"],["flask","Experimental pharmacology"],["pdf","Prescription writing"],["check","Case-based learning"]], "outcomes": ["Explain mechanisms, uses and adverse effects of essential drugs", "Write a safe and rational prescription", "Recognise drug interactions and adverse reactions"]},
+  "forensic-medicine": {"official": {"p": ["Army Medical College Chattogram has a well decorated Forensic Medicine Department. The department is providing training in the subject specialty of Forensic Medicine for the undergraduate students of MBBS degree classes. The department is dedicated to the study & consecutive application of different areas of the medical science. These are applied to Human body in order to assist the law for investigation a crime including murder, sexual assault, poisoning or unnatural death. It deals with the concept of imparting knowledge of Medico-legal responsibilities to the treating physician & various problems related to the practice of legal medicine.", "Currently 50 under graduates are pursuing Forensic Medicine & Toxicology. It is enriched with proper accommodation (both for teaching staff & Non teaching staffs). The department has modern amenities with well planned & furnished faculty rooms & office. It is equipped with computers, laptops for the entire faculty, Internet facility, an outstandingly organized museum & laboratory."], "li": [], "facts": [["Training Facilities", "Lecture Hall: 01, Tutorial Room: 02, Laboratory & Museum: 01"], ["Teaching & learning materials", "Multimedia Projector, Laptop, white board with marker & Wi-Fi connection."]]}, "exam": "Second Professional MBBS", "about": "Forensic Medicine and Toxicology is where medicine meets the law. Students learn medico-legal procedures, injury and post-mortem examination, toxicology, and the ethical and legal duties of a doctor.", "methods": [["users","Lectures & tutorials"],["scale","Medico-legal practicals"],["flask","Toxicology demonstrations"],["book","Museum specimens"]], "outcomes": ["Prepare medico-legal reports and certificates", "Describe injuries and common poisonings", "Understand medical ethics, consent and the law"]},
   "pathology": {"exam": "Third Professional MBBS", "about": "Pathology is the study of disease: its causes, mechanisms and the changes it produces in cells, tissues and organs. It connects the basic sciences with clinical medicine.", "methods": [["users","Lectures & tutorials"],["microscope","Slide & specimen study"],["flask","Clinical pathology lab"],["check","Clinico-pathological cases"]], "outcomes": ["Explain the mechanisms of common diseases", "Recognise key changes in tissues and specimens", "Interpret routine haematology and histopathology reports"]},
   "microbiology": {"exam": "Third Professional MBBS", "about": "Microbiology covers bacteria, viruses, fungi and parasites that cause human disease, along with immunology, infection control and the laboratory diagnosis of infection.", "methods": [["users","Lectures & tutorials"],["microscope","Microscopy & staining"],["flask","Culture & sensitivity"],["shield","Infection control"]], "outcomes": ["Identify the important pathogens and their diseases", "Choose and interpret the right microbiological test", "Apply infection prevention and antimicrobial stewardship"]},
   "community-medicine": {"exam": "Third Professional MBBS", "about": "Community Medicine and Public Health looks at the health of populations rather than individuals. Students learn epidemiology, biostatistics, nutrition, environmental and occupational health, and the national health programmes of Bangladesh.", "methods": [["users","Lectures & tutorials"],["pin","Field & community visits"],["chart","Research & statistics"],["shield","Health programmes"]], "outcomes": ["Measure and describe health problems in a community", "Plan prevention and health promotion activities", "Carry out a basic community research project"]},
@@ -2104,6 +2158,24 @@ const ICONS = {
   cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   building: '<rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
   bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+  microscope: '<path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>',
+  dna: '<path d="M2 15c6.7-6 13.3 0 20-6M2 9c6.7 6 13.3 0 20 6M5 10.5v3M9 8.3v7.4M15 8.3v7.4M19 10.5v3"/>',
+  brain: '<path d="M12 5a3 3 0 1 0-5.99.13A4 4 0 0 0 4 12.5a4 4 0 0 0 2 7.5 3 3 0 0 0 6-1V5zM12 5a3 3 0 1 1 5.99.13A4 4 0 0 1 20 12.5a4 4 0 0 1-2 7.5 3 3 0 0 1-6-1"/>',
+  pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7zM8.5 8.5l7 7"/>',
+  scale: '<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>',
+  pulse: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  drop: '<path d="M12 2.7 6.3 8.4a8 8 0 1 0 11.4 0L12 2.7z"/>',
+  bug: '<path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7.1V6a3 3 0 0 1 6 0v1.1M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6zM12 20v-9M6 13H2M22 13h-4M3 21l3.5-3M21 21l-3.5-3M3 7l3 2M21 7l-3 2"/>',
+  baby: '<path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5M19 6.3A9 9 0 0 1 21 12a9 9 0 1 1-9-9c2 0 3.5 1.1 3.5 2.5S14.3 8 13 8"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  steth: '<path d="M5 2v6a5 5 0 0 0 10 0V2M5 2H3M15 2h2M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/>',
+  syringe: '<path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/>',
+  chart: '<path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-9"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.2-6"/>',
+  apple: '<path d="M12 6.5c-1-1.5-3-2-4.5-1.5C4 6 3.5 10 4.5 13.5 5.5 17 8 21 10 21c1 0 1.3-.5 2-.5s1 .5 2 .5c2 0 4.5-4 5.5-7.5 1-3.5.5-7.5-3-8.5-1.5-.5-3.5 0-4.5 1.5zM12 6.5C12 4 13.5 2.5 15 2"/>',
+  bone: '<path d="M17 10c.7-.7 1.7-.7 2.5 0a2.1 2.1 0 0 0 1-3.5 2.1 2.1 0 0 0-3.5-1 1.8 1.8 0 0 1 0-2.5L14 6 6 14l-3 3a1.8 1.8 0 0 1 2.5 0 2.1 2.1 0 0 0 1 3.5 2.1 2.1 0 0 0 3.5-1c-.7-.8-.7-1.8 0-2.5L17 10z"/>',
+  cells: '<circle cx="8" cy="8" r="4"/><circle cx="17" cy="15" r="5"/><circle cx="8" cy="8" r="1"/><circle cx="17" cy="15" r="1.5"/>',
+  lungs: '<path d="M12 4v8M12 12c-1 1-3 1-4 0M12 12c1 1 3 1 4 0M8 7c-3 1-5 5-5 10 0 2 1 3 3 3s3-1 3-3V9a2 2 0 0 0-1-2zM16 7c3 1 5 5 5 10 0 2-1 3-3 3s-3-1-3-3V9a2 2 0 0 1 1-2z"/>',
   flask: '<path d="M9 2h6M10 2v7L4 20a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 9V2"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
@@ -2387,6 +2459,18 @@ const SEG = {
 </script>
 <script>/* AMCC — Modern segment renderers (override the base set). */
 'use strict';
+const TOPIC_ICONS = [
+  [/antimicrob|drug|pharmac|prescrib/i, 'pill'],
+  [/dissection|gross anatomy|orthopaed/i, 'bone'], [/histolog|histopath|microb|bacterio|parasit|mycolog|general patholog|systemic patholog/i, 'microscope'],
+  [/embryo|obstetric|maternal|child|labour/i, 'baby'], [/neuro|psychiatr/i, 'brain'], [/genetic|molecular/i, 'dna'],
+  [/cell|biomolecule/i, 'cells'], [/cardio|respirat/i, 'lungs'], [/renal|endocrin|enzyme|metabol|chemical patholog|clinical biochem/i, 'flask'],
+  [/haemato/i, 'drop'], [/nutrition/i, 'apple'], [/antimicrob|drug|pharmac|prescrib/i, 'pill'], [/toxicolog/i, 'flask'],
+  [/ethic/i, 'shield'], [/court/i, 'building'], [/jurisprud|law/i, 'scale'], [/injur|autops/i, 'file'], [/\bviro|immuno|infection/i, 'bug'],
+  [/epidemio|biostat/i, 'chart'], [/environment|occupation/i, 'leaf'], [/primary health|family planning/i, 'heart'],
+  [/field visit/i, 'compass'], [/internal medicine|bedside/i, 'steth'], [/paediatric/i, 'baby'], [/dermatolog/i, 'shield'],
+  [/ophthalm|ent\b/i, 'eye'], [/anaesthes/i, 'syringe'], [/emergency/i, 'pulse'], [/surgery/i, 'hosp'], [/gynaecolog/i, 'heart']
+];
+const topicIcon = t => (TOPIC_ICONS.find(([r]) => r.test(t)) || [0, 'book'])[1];
 
 /* ---------- modern page sections (override earlier renderers) ---------- */
 const LIB_TONE = { textbook: ['#163a5f', '#0e2a47'], journal: ['#8a1c2b', '#5c111c'], article: ['#3d4f7a', '#273556'], atlas: ['#7a5418', '#4f360e'], thesis: ['#1e6a44', '#124430'], video: ['#2f5f6e', '#1d3f4a'] };
@@ -2423,7 +2507,7 @@ Object.assign(SEG, {
   deptOrbit: (g, p) => { const d = dept(p), x = (D.deptX || {})[d.id] || {}, nf = D.people.filter(q => q.dept === d.id).length;
     return `<section class="dh2"><div class="dh2i">${deptArt(d)}<div class="dh2o">${dic(d)}<span class="ph ph-${e(d.cat)}">${e(d.phase)}</span><p>${e(d.blurb)}</p></div>${d.imgCredit ? `<a class="credit" href="${e(d.imgCredit.url)}" target="_blank" rel="noopener">Photo: ${e(d.imgCredit.by)} · ${e(d.imgCredit.lic)}</a>` : ''}</div>
       <div class="dstrip"><div>${ic('cal')}<span><small>Phase</small><b>${e(d.phase)}</b></span></div><div>${ic('cap')}<span><small>Examination</small><b>${e(x.exam || '—')}</b></span></div><div>${ic('building')}<span><small>Teaching facilities</small><b>${e(d.where)}</b></span></div><div>${ic('users')}<span><small>${d.head ? 'Head of department' : 'Faculty'}</small><b>${e(d.head || (nf ? nf + (nf === 1 ? ' member' : ' members') : 'To be announced'))}</b></span></div></div></section>
-      ${x.about ? `<section><h2>About the department</h2><div class="dabout"><p class="lead2">${e(x.about)}</p></div></section>` : ''}`; },
+      ${x.official ? `<section><h2>About the department</h2><div class="dabout doff">${x.official.p.map(t => `<p class="doff-p">${e(t)}</p>`).join('')}${x.official.li.length ? `<ul class="doff-l">${x.official.li.map(t => `<li>${ic('check')}<span>${e(t)}</span></li>`).join('')}</ul>` : ''}</div>${x.official.facts.length ? `<dl class="doff-f">${x.official.facts.map(f => { const parts = f[1].replace(/\.$/, '').split(/,\s*/); const list = parts.length >= 3 && parts.every(t => t.length <= 40); const k = f[0].toLowerCase(), icn = /instrument|equipment/.test(k) ? 'flask' : /material/.test(k) ? 'monitor' : 'building'; const val = list ? `<ul class="doff-c">${parts.map(t => { const m = t.trim().match(/^(.*?):\s*(\d+)$/); return m ? `<li>${e(m[1])} <span class="n">${e(m[2])}</span></li>` : `<li>${e(t.trim())}</li>`; }).join('')}</ul>` : `<p>${e(f[1])}</p>`; return `<div><dt>${ic(icn)}<span>${e(f[0])}</span></dt><dd>${val}</dd></div>`; }).join('')}</dl>` : ''}</section>` : x.about ? `<section><h2>About the department</h2><div class="dabout"><p class="lead2">${e(x.about)}</p></div></section>` : ''}`; },
   council: g => { const c = D.councils[g.k]; let n = 0;
     const card = (role, x, lead) => `<div class="cn-c${lead ? ' lead' : ''}"><span class="cn-i">${lead ? ic(role === 'Member Secretary' ? 'file' : 'award') : String(++n).padStart(2, '0')}</span><span class="cn-b"><small>${e(role)}</small><b>${e(x[0])}</b>${x[2] ? `<em>${e(x[2])}</em>` : ''}<span>${e(x[1])}</span></span></div>`;
     return `<section><h2>${e(c.title)}</h2>${c.groups.map(([role, list]) => role === 'Members'
@@ -2446,7 +2530,7 @@ Object.assign(SEG, {
       : '<p class="muted">Faculty details will be published soon.</p>'}</section>`;
   },
   deptFacts: (g, p) => { const d = dept(p), x = (D.deptX || {})[d.id] || {};
-    return `<section><h2>What students learn</h2><ol class="tgrid">${d.topics.map((t2, k) => `<li><span class="tn">${String(k + 1).padStart(2, '0')}</span><span>${e(t2)}</span></li>`).join('')}</ol></section>
+    return `<section><h2>What students learn</h2><ol class="tgrid">${d.topics.map(t2 => `<li><span class="tn ti">${ic(topicIcon(t2))}</span><span>${e(t2)}</span></li>`).join('')}</ol></section>
       ${x.methods ? `<section><h2>How it is taught</h2><div class="mgrid">${x.methods.map(m => `<div>${ic(m[0])}<b>${e(m[1])}</b></div>`).join('')}</div></section>` : ''}
       ${x.outcomes ? `<section><h2>By the end, students can</h2><ol class="outc">${x.outcomes.map((o, k) => `<li><span class="on">${String(k + 1).padStart(2, '0')}</span><b>${e(o)}</b></li>`).join('')}</ol></section>` : ''}`; },
   deptContact: (g, p) => { const c = dept(p).contact || {}, ph = c.phone || S.phone, em = c.email || S.email;

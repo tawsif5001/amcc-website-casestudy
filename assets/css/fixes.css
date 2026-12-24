@@ -118,3 +118,57 @@ a.box{display:flex;flex-direction:column}
 /* faculty cards: name first, designation below */
 .fac-b b{display:block;margin-bottom:3px}
 .fac-b small{display:block}
+/* department: official description, list and facilities */
+.doff{max-width:760px}
+.doff .doff-p{color:#2f3a45;font-size:calc(15.5px * var(--fs));line-height:1.8;margin:0 0 14px}
+.doff .doff-p:last-child{margin-bottom:0}
+.doff-l{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;max-width:760px}
+.doff-l li{display:flex;gap:10px;align-items:flex-start;color:#2f3a45;line-height:1.6}
+.doff-l .ico{flex:none;width:18px;height:18px;color:var(--maroon);margin-top:3px}
+.doff-f{display:grid;gap:0;margin-top:26px;max-width:760px;border-top:1px solid var(--line)}
+.doff-f>div{padding:18px 0;border-bottom:1px solid var(--line)}
+.doff-f h3{font-size:calc(15px * var(--fs));color:var(--navy);margin:0 0 10px}
+.doff-f p{margin:0;color:#2f3a45;font-size:calc(15px * var(--fs));line-height:1.75}
+.doff-c{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.doff-c li{padding:6px 12px;border-radius:999px;background:var(--bg-2,#f3f6fa);border:1px solid var(--line);font-size:calc(13.5px * var(--fs));color:#2f3a45;line-height:1.3}
+@media (max-width:640px){.doff .doff-p,.doff-f p{font-size:calc(14.5px * var(--fs));line-height:1.7}.doff-c li{font-size:calc(12.5px * var(--fs));padding:5px 10px}}
+/* department description: justified text */
+.doff .doff-p,.doff-f p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+/* facilities: light spec-sheet rows */
+.doff-f{display:block!important;margin:28px 0 0!important;max-width:760px;border-top:1px solid var(--line)}
+.doff-f>div{display:grid!important;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:16px 0!important;border-bottom:1px solid var(--line);border-top:0!important;border-radius:0;background:none!important;box-shadow:none!important}
+.doff-f dt{display:flex;align-items:center;gap:8px;margin:0;font-size:calc(12px * var(--fs));font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#6b7785);line-height:1.5;padding-top:2px}
+.doff-f dt .ico{flex:none;width:16px;height:16px;color:var(--maroon);opacity:.85}
+.doff-f dd{margin:0}
+.doff-f p{margin:0;color:#2f3a45;font-size:calc(15px * var(--fs));line-height:1.7;text-align:left!important}
+.doff-c{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0}
+.doff-c li{display:inline;padding:0!important;border:0!important;background:none!important;border-radius:0!important;font-size:calc(15px * var(--fs))!important;color:#2f3a45;line-height:1.7}
+.doff-c li::before{content:none!important}
+.doff-c li:not(:last-child)::after{content:"\00b7";margin:0 10px;color:#b3bcc6}
+.doff-c .n{color:var(--ink-3,#6b7785);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.doff-f>div{grid-template-columns:1fr;gap:6px;padding:14px 0!important}.doff-f p,.doff-c li{font-size:calc(14.5px * var(--fs))!important}}
+.doff-f dt{align-self:start}
+/* what students learn: icon instead of number */
+.tgrid .tn.ti{display:grid;place-items:center;background:#f8eef0!important;color:var(--maroon)!important}
+.tgrid li:nth-child(2n) .tn.ti{background:#eaf0f7!important;color:var(--navy)!important}
+.tgrid .tn.ti .ico{width:20px;height:20px}
+/* department sections: lighter, modern surfaces (no boxed borders) */
+.tgrid{gap:10px!important}
+.tgrid li{background:#f6f8fb!important;border:1px solid transparent!important;border-radius:14px!important;padding:14px 16px!important;box-shadow:none!important;transition:background .2s,border-color .2s!important}
+.tgrid li:hover{background:#fff!important;border-color:#e2e8f0!important;transform:none!important;box-shadow:0 8px 24px -18px rgba(14,42,71,.35)!important}
+.tgrid .tn.ti{width:36px!important;height:36px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 2px rgba(14,42,71,.08)}
+.tgrid li:nth-child(2n) .tn.ti{background:#fff!important}
+.tgrid li span:last-child{font-weight:500;color:#1f2d3d}
+.mgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.mgrid>div{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:12px!important;padding:14px 16px!important;background:#f6f8fb!important;border:1px solid transparent!important;border-radius:14px!important;box-shadow:none!important;min-height:0!important}
+.mgrid>div .ico{flex:none;width:20px!important;height:20px!important;margin:0!important;color:var(--maroon)}
+.mgrid>div:nth-child(2n) .ico{color:var(--navy)}
+.mgrid>div b{font-weight:500!important;color:#1f2d3d!important;font-size:calc(15px * var(--fs))!important}
+@media (max-width:640px){.tgrid,.mgrid{grid-template-columns:1fr!important}}
+/* facility lists: two-column bullet list */
+.doff-c{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px!important}
+.doff-c li{display:flex!important;align-items:baseline;gap:10px;line-height:1.55!important}
+.doff-c li:not(:last-child)::after{content:none!important}
+.doff-c li::before{content:""!important;flex:none;width:5px;height:5px;border-radius:50%;background:var(--maroon);opacity:.75;transform:translateY(-3px)}
+@media (max-width:640px){.doff-c{grid-template-columns:1fr}}
+.doff-f p{text-align:justify!important;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}

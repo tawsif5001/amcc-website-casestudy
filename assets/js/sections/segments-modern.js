@@ -1,5 +1,17 @@
 /* AMCC — Modern segment renderers (override the base set). */
 'use strict';
+const TOPIC_ICONS = [
+  [/antimicrob|drug|pharmac|prescrib/i, 'pill'],
+  [/dissection|gross anatomy|orthopaed/i, 'bone'], [/histolog|histopath|microb|bacterio|parasit|mycolog|general patholog|systemic patholog/i, 'microscope'],
+  [/embryo|obstetric|maternal|child|labour/i, 'baby'], [/neuro|psychiatr/i, 'brain'], [/genetic|molecular/i, 'dna'],
+  [/cell|biomolecule/i, 'cells'], [/cardio|respirat/i, 'lungs'], [/renal|endocrin|enzyme|metabol|chemical patholog|clinical biochem/i, 'flask'],
+  [/haemato/i, 'drop'], [/nutrition/i, 'apple'], [/antimicrob|drug|pharmac|prescrib/i, 'pill'], [/toxicolog/i, 'flask'],
+  [/ethic/i, 'shield'], [/court/i, 'building'], [/jurisprud|law/i, 'scale'], [/injur|autops/i, 'file'], [/\bviro|immuno|infection/i, 'bug'],
+  [/epidemio|biostat/i, 'chart'], [/environment|occupation/i, 'leaf'], [/primary health|family planning/i, 'heart'],
+  [/field visit/i, 'compass'], [/internal medicine|bedside/i, 'steth'], [/paediatric/i, 'baby'], [/dermatolog/i, 'shield'],
+  [/ophthalm|ent\b/i, 'eye'], [/anaesthes/i, 'syringe'], [/emergency/i, 'pulse'], [/surgery/i, 'hosp'], [/gynaecolog/i, 'heart']
+];
+const topicIcon = t => (TOPIC_ICONS.find(([r]) => r.test(t)) || [0, 'book'])[1];
 
 /* ---------- modern page sections (override earlier renderers) ---------- */
 const LIB_TONE = { textbook: ['#163a5f', '#0e2a47'], journal: ['#8a1c2b', '#5c111c'], article: ['#3d4f7a', '#273556'], atlas: ['#7a5418', '#4f360e'], thesis: ['#1e6a44', '#124430'], video: ['#2f5f6e', '#1d3f4a'] };
@@ -36,7 +48,7 @@ Object.assign(SEG, {
   deptOrbit: (g, p) => { const d = dept(p), x = (D.deptX || {})[d.id] || {}, nf = D.people.filter(q => q.dept === d.id).length;
     return `<section class="dh2"><div class="dh2i">${deptArt(d)}<div class="dh2o">${dic(d)}<span class="ph ph-${e(d.cat)}">${e(d.phase)}</span><p>${e(d.blurb)}</p></div>${d.imgCredit ? `<a class="credit" href="${e(d.imgCredit.url)}" target="_blank" rel="noopener">Photo: ${e(d.imgCredit.by)} · ${e(d.imgCredit.lic)}</a>` : ''}</div>
       <div class="dstrip"><div>${ic('cal')}<span><small>Phase</small><b>${e(d.phase)}</b></span></div><div>${ic('cap')}<span><small>Examination</small><b>${e(x.exam || '—')}</b></span></div><div>${ic('building')}<span><small>Teaching facilities</small><b>${e(d.where)}</b></span></div><div>${ic('users')}<span><small>${d.head ? 'Head of department' : 'Faculty'}</small><b>${e(d.head || (nf ? nf + (nf === 1 ? ' member' : ' members') : 'To be announced'))}</b></span></div></div></section>
-      ${x.about ? `<section><h2>About the department</h2><div class="dabout"><p class="lead2">${e(x.about)}</p></div></section>` : ''}`; },
+      ${x.official ? `<section><h2>About the department</h2><div class="dabout doff">${x.official.p.map(t => `<p class="doff-p">${e(t)}</p>`).join('')}${x.official.li.length ? `<ul class="doff-l">${x.official.li.map(t => `<li>${ic('check')}<span>${e(t)}</span></li>`).join('')}</ul>` : ''}</div>${x.official.facts.length ? `<dl class="doff-f">${x.official.facts.map(f => { const parts = f[1].replace(/\.$/, '').split(/,\s*/); const list = parts.length >= 3 && parts.every(t => t.length <= 40); const k = f[0].toLowerCase(), icn = /instrument|equipment/.test(k) ? 'flask' : /material/.test(k) ? 'monitor' : 'building'; const val = list ? `<ul class="doff-c">${parts.map(t => { const m = t.trim().match(/^(.*?):\s*(\d+)$/); return m ? `<li>${e(m[1])} <span class="n">${e(m[2])}</span></li>` : `<li>${e(t.trim())}</li>`; }).join('')}</ul>` : `<p>${e(f[1])}</p>`; return `<div><dt>${ic(icn)}<span>${e(f[0])}</span></dt><dd>${val}</dd></div>`; }).join('')}</dl>` : ''}</section>` : x.about ? `<section><h2>About the department</h2><div class="dabout"><p class="lead2">${e(x.about)}</p></div></section>` : ''}`; },
   council: g => { const c = D.councils[g.k]; let n = 0;
     const card = (role, x, lead) => `<div class="cn-c${lead ? ' lead' : ''}"><span class="cn-i">${lead ? ic(role === 'Member Secretary' ? 'file' : 'award') : String(++n).padStart(2, '0')}</span><span class="cn-b"><small>${e(role)}</small><b>${e(x[0])}</b>${x[2] ? `<em>${e(x[2])}</em>` : ''}<span>${e(x[1])}</span></span></div>`;
     return `<section><h2>${e(c.title)}</h2>${c.groups.map(([role, list]) => role === 'Members'
@@ -59,7 +71,7 @@ Object.assign(SEG, {
       : '<p class="muted">Faculty details will be published soon.</p>'}</section>`;
   },
   deptFacts: (g, p) => { const d = dept(p), x = (D.deptX || {})[d.id] || {};
-    return `<section><h2>What students learn</h2><ol class="tgrid">${d.topics.map((t2, k) => `<li><span class="tn">${String(k + 1).padStart(2, '0')}</span><span>${e(t2)}</span></li>`).join('')}</ol></section>
+    return `<section><h2>What students learn</h2><ol class="tgrid">${d.topics.map(t2 => `<li><span class="tn ti">${ic(topicIcon(t2))}</span><span>${e(t2)}</span></li>`).join('')}</ol></section>
       ${x.methods ? `<section><h2>How it is taught</h2><div class="mgrid">${x.methods.map(m => `<div>${ic(m[0])}<b>${e(m[1])}</b></div>`).join('')}</div></section>` : ''}
       ${x.outcomes ? `<section><h2>By the end, students can</h2><ol class="outc">${x.outcomes.map((o, k) => `<li><span class="on">${String(k + 1).padStart(2, '0')}</span><b>${e(o)}</b></li>`).join('')}</ol></section>` : ''}`; },
   deptContact: (g, p) => { const c = dept(p).contact || {}, ph = c.phone || S.phone, em = c.email || S.email;

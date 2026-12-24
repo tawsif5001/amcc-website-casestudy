@@ -8,7 +8,7 @@ function home() {
   const pre = D.departments.filter(d => d.cat === 'pre').length;
   const journey = P['admission-process'].segments.find(s => s.type === 'journey');
   return `
-  <section class="hero" style="background-image:url('${e(D.campus[0].img)}')"><div class="wrap">
+  <section class="hero hero-sl"><div class="hsl" aria-hidden="true">${['assets/images/hero/campus-building.jpg','assets/images/hero/oath-ceremony.jpg','assets/images/hero/faculty-group.jpg','assets/images/hero/study-tour.jpg','assets/images/hero/rally.jpg'].map((u,i)=>`<span style="background-image:url('${e(u)}');animation-delay:${i*6-1.5}s"></span>`).join('')}</div><div class="wrap">
     <span class="k">Bangladesh Army · Established ${S.est}</span>
     <h1>Army Medical College Chattogram</h1>
     <div class="bnn">${e(S.bn)}</div>

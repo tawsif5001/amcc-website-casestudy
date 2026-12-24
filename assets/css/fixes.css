@@ -185,3 +185,15 @@ body{font-family:var(--f);letter-spacing:.005em}
 /* fee summary: values aligned on one line even if a label wraps */
 .fee-sum>div{display:flex!important;flex-direction:column;justify-content:space-between;gap:8px}
 .fee-sum>div>b{margin-top:auto}
+/* history timeline: circles centred on the line */
+.hx li::before{box-sizing:border-box;width:16px!important;height:16px!important;left:89px!important}
+@media(max-width:640px){.hx li::before{left:-1px!important}}
+/* hero: looping photo slideshow (5 slides x 6s, crossfade) */
+.hero-sl{background-image:none!important}
+.hsl{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hsl span{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;animation:hslFade 30s infinite;will-change:opacity;image-rendering:auto}
+.hero-sl::before{z-index:1}
+.hero-sl>.wrap{position:relative;z-index:2}
+@keyframes hslFade{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hsl span{animation:none}.hsl span:first-child{opacity:1}}
+.quick .wrap{z-index:5}

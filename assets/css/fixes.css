@@ -1,0 +1,54 @@
+/* Fixes: mobile layout, fluid type, page-header background. Loaded last. */
+/* ===== fluid type: every font size scales with --fs on small screens ===== */
+:root{--fs:1}
+html{font-size:calc(16px * var(--fs))}
+@media (max-width:400px){:root{--fs:.95}}
+@media (max-width:375px){:root{--fs:.92}}
+@media (max-width:350px){:root{--fs:.87}}
+@media (max-width:320px){:root{--fs:.82}}
+@media (max-width:640px){
+  h1{font-size:clamp(1.35rem,6.2vw,1.75rem)!important;line-height:1.22}
+  h2{font-size:clamp(1.2rem,5.4vw,1.5rem)!important;line-height:1.25}
+  h3{font-size:clamp(1rem,4.4vw,1.125rem)!important;line-height:1.3}
+  body{overflow-wrap:break-word}
+  img,video,iframe,table{max-width:100%}
+}
+/* page header background: hill photo */
+.phead::before{background:url('../../assets/images/backgrounds/hills.jpg') center 55%/cover no-repeat!important;opacity:.7!important}
+.phead::after{background:linear-gradient(90deg,rgba(14,42,71,.88) 0%,rgba(14,42,71,.6) 55%,rgba(14,42,71,.35) 100%)!important}
+@media (max-width:640px){.phead::after{background:linear-gradient(180deg,rgba(14,42,71,.72),rgba(14,42,71,.88))!important}}
+/* remove decorative dash before eyebrow labels sitewide */
+.k::before,.lk::before{content:none!important;display:none!important}
+/* ===== mobile fixes (re-applied) ===== */
+/* quick links: side gap so the card doesn't touch the screen edge */
+.quick .wrap{width:calc(100% - 48px)}
+/* no arrow icons inside cards; only on section-header links and buttons */
+.i-arrow{display:none!important}
+.sh .i-arrow,.btn .i-arrow{display:inline-block!important}
+.quick a::after{display:none!important}
+/* card grids: bottom link on one row */
+a.box{display:flex;flex-direction:column}
+.box>.go,.box>.more,.ncard .go,.ncard .more,.lead-c .more,.dept-g .db>.go{margin-top:auto!important}
+.box>p:last-of-type,.dept-g .db>small{margin-bottom:14px}
+@media (max-width:640px){
+  .quick .wrap{width:calc(100% - 32px)!important}
+  /* admission strip: 2 lines */
+  .abar .wrap{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:2px 10px!important;min-height:0;padding-top:10px;padding-bottom:10px;font-size:13px}
+  .abar b{grid-column:1;grid-row:1}
+  .abar a{grid-column:2;grid-row:1;margin-left:0!important;white-space:nowrap}
+  .abar span{grid-column:1/-1;grid-row:2;font-size:12.5px;opacity:.92}
+  /* hero buttons side by side, gap below lead text */
+  .hero .acts{margin-top:44px!important;gap:8px!important;flex-direction:row!important;flex-wrap:nowrap!important}
+  .hero .acts .btn{padding:11px 8px!important;flex:1 1 0;min-width:0;justify-content:center;text-align:center;font-size:13.5px;white-space:nowrap}
+  /* footer */
+  .footer .wrap{display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:16px!important;row-gap:24px!important}
+  .footer .wrap>:first-child{grid-column:1/-1}
+  .footer .wrap>:nth-child(4){grid-column:1/-1;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+  .footer h4{font-size:12.5px;margin-bottom:8px}
+  .footer .fb img{width:46px;height:46px;flex:none}
+  .footer .fb b{font-size:15px;line-height:1.3}
+  .footer p{font-size:13.5px;line-height:1.55;margin:0}
+  .footer li{padding:5px 0;line-height:1.4;font-size:13.5px}
+  .footer a{overflow-wrap:anywhere}
+  .footer .bot .wrap{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:4px!important;padding-top:14px!important;padding-bottom:calc(14px + env(safe-area-inset-bottom))!important;font-size:12px}
+}

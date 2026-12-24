@@ -51,7 +51,7 @@ const ICONS = {
   yt: '<path d="M22.5 6.4a2.8 2.8 0 0 0-1.9-2C18.9 4 12 4 12 4s-6.9 0-8.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 1.9 2C5.1 20 12 20 12 20s6.9 0 8.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6z"/><path d="m10 15 5-3-5-3z"/>'
 };
 const ALIAS = { books: 'book', journal: 'file', pdf: 'file', pc: 'monitor', lab: 'monitor', dorm: 'bed', hospital: 'hosp', sport: 'trophy', scale: 'shield', microscope: 'flask', pill: 'flask', bone: 'flask', stethoscope: 'hosp', bolt: 'award', sprout: 'heart', star: 'award', flag: 'shield', hill: 'globe', anchor: 'globe', visit: 'pin', facebook: 'fb', youtube: 'yt', megaphone: 'bell', pencil: 'file', acad: 'building', plane: 'globe', train: 'arrow', bus: 'arrow', car: 'arrow' };
-const ic = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS[ALIAS[n]] || ICONS.check}</svg>`;
+const ic = n => `<svg class="ico i-${n}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS[ALIAS[n]] || ICONS.check}</svg>`;
 
 const avatar = p => first(p.photo) ? `<img src="${e(small(p.photo))}" alt="${e(pname(p))}" loading="lazy">` : `<div class="av" aria-hidden="true">${e(initials(p.name))}</div>`;
 const sh = (k, h, lead, more) => `<div class="sh"><div>${k ? `<span class="k">${e(k)}</span>` : ''}<h2>${e(h)}</h2>${lead ? `<p>${e(lead)}</p>` : ''}</div>${more || ''}</div>`;

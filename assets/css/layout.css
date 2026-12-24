@@ -1,5 +1,5 @@
 /* ---------- top bar ---------- */
-.topbar{background:var(--navy-9);color:#c9d3df;font-size:13px}
+.topbar{background:var(--navy-9);color:#c9d3df;font-size:calc(13px * var(--fs))}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px;flex-wrap:wrap}
 .topbar a{color:#c9d3df}
 .topbar a:hover{color:#fff;text-decoration:none}
@@ -13,8 +13,8 @@
 .brand:hover{text-decoration:none;color:var(--ink)}
 .brand img{width:58px;height:58px}
 .brand{flex:none;white-space:nowrap}
-.brand b{display:block;font-size:18px;color:var(--navy);line-height:1.2}
-.brand small{display:block;font-family:var(--fb);font-size:14px;color:var(--ink-3)}
+.brand b{display:block;font-size:calc(18px * var(--fs));color:var(--navy);line-height:1.2}
+.brand small{display:block;font-family:var(--fb);font-size:calc(14px * var(--fs));color:var(--ink-3)}
 .nav>ul{list-style:none;margin:0;padding:0;display:flex}
 .nav>ul>li{position:relative}
 .nav>ul>li>a,.nav>ul>li>button{display:flex;align-items:center;gap:4px;padding:30px 10px;font:600 14.5px var(--f);color:var(--ink);background:none;border:0;cursor:pointer;white-space:nowrap}
@@ -23,7 +23,7 @@
 .nav .sub{display:none;position:absolute;left:0;top:100%;min-width:250px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--maroon);padding:8px 0;list-style:none;margin:0}
 .nav .sub.cols{columns:2;min-width:480px}
 .nav li:hover>.sub,.nav li:focus-within>.sub{display:block}
-.nav .sub a{display:block;padding:7px 18px;font-size:14px;color:var(--ink);break-inside:avoid}
+.nav .sub a{display:block;padding:7px 18px;font-size:calc(14px * var(--fs));color:var(--ink);break-inside:avoid}
 .nav .sub a:hover{background:var(--bg-2);color:var(--maroon);text-decoration:none}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:var(--radius);font:600 14.5px var(--f);border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn:hover{text-decoration:none}
@@ -41,10 +41,10 @@
 .hero{position:relative;background:var(--navy) center/cover no-repeat;color:#fff}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,26,46,.92) 0%,rgba(8,26,46,.75) 45%,rgba(8,26,46,.25) 100%)}
 .hero .wrap{position:relative;padding:110px 24px 120px}
-.hero .k{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d7dee7}
+.hero .k{font-size:calc(14px * var(--fs));font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d7dee7}
 .hero h1{color:#fff;font-size:clamp(2rem,4.2vw,3.25rem);max-width:720px;margin:.35em 0 .3em}
-.hero .bnn{font-family:var(--fb);font-size:20px;color:#d7dee7;margin-bottom:18px}
-.hero p.lead{font-size:18px;max-width:600px;color:#e7ecf2}
+.hero .bnn{font-family:var(--fb);font-size:calc(20px * var(--fs));color:#d7dee7;margin-bottom:18px}
+.hero p.lead{font-size:calc(18px * var(--fs));max-width:600px;color:#e7ecf2}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 
 /* quick links strip */
@@ -52,14 +52,14 @@
 .quick .wrap{display:grid;grid-template-columns:repeat(6,1fr);margin-top:-48px;position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:0}
 .quick a{padding:22px 18px;border-right:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;gap:4px}
 .quick a:last-child{border-right:0}
-.quick a b{color:var(--navy);font-size:15px}
-.quick a span{font-size:13px;color:var(--ink-3)}
+.quick a b{color:var(--navy);font-size:calc(15px * var(--fs))}
+.quick a span{font-size:calc(13px * var(--fs));color:var(--ink-3)}
 .quick a:hover{background:var(--bg-2);text-decoration:none}
 .quick a:hover b{color:var(--maroon)}
 .quick .ico{width:22px;height:22px;color:var(--maroon);margin-bottom:6px}
 
 /* admission bar */
 .abar{background:var(--maroon);color:#fff}
-.abar .wrap{display:flex;align-items:center;gap:20px;min-height:54px;flex-wrap:wrap;font-size:15px}
+.abar .wrap{display:flex;align-items:center;gap:20px;min-height:54px;flex-wrap:wrap;font-size:calc(15px * var(--fs))}
 .abar b{font-weight:700}
 .abar a{color:#fff;text-decoration:underline;margin-left:auto}

@@ -5,11 +5,11 @@
 const SEG = {
   story: () => `<section><h2>${e(D.about.title)}</h2><div class="prose">${D.about.text.map(p => `<p>${e(p)}</p>`).join('')}</div>
     <div class="grid g2" style="margin:28px 0">${D.campus.map(c => `<figure class="campus-img" style="margin:0"><img src="${e(c.img)}" alt="${e(c.cap)}"></figure>`).join('')}</div>
-    <div class="tbl-wrap"><table class="tbl"><tbody>${D.story.map(s => `<tr><th style="width:180px;text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--navy)">${e(s[0])}</th><td>${e(s[2])}</td></tr>`).join('')}</tbody></table></div></section>`,
+    <div class="tbl-wrap"><table class="tbl"><tbody>${D.story.map(s => `<tr><th style="width:180px;text-transform:none;letter-spacing:0;font-size:calc(14.5px * var(--fs));color:var(--navy)">${e(s[0])}</th><td>${e(s[2])}</td></tr>`).join('')}</tbody></table></div></section>`,
   stats: g => `<section><h2>${e(g.title || 'At a glance')}</h2>${statsBlock()}</section>`,
   leaders: () => `<section><h2>Leadership</h2><div class="grid g3">${['chairman', 'ceo', 'principal'].map(person).filter(Boolean).map(leaderCard).join('')}</div></section>`,
   videos: () => `<section><h2>Videos</h2>${videoGrid(D.videos)}</section>`,
-  motto: g => `<section><div class="box ln" style="text-align:center;padding:40px"><span class="k">${e(g.small)}</span><h2 style="border:0;padding:0;margin:0;font-size:2rem">${e(g.en)}</h2><div class="bn muted" style="font-size:20px;margin-top:6px">${e(g.bn)}</div></div></section>`,
+  motto: g => `<section><div class="box ln" style="text-align:center;padding:40px"><span class="k">${e(g.small)}</span><h2 style="border:0;padding:0;margin:0;font-size:2rem">${e(g.en)}</h2><div class="bn muted" style="font-size:calc(20px * var(--fs));margin-top:6px">${e(g.bn)}</div></div></section>`,
   ideology: g => `<section><h2>${e(g.title)}</h2>${boxes(g.items)}</section>`,
   values: g => `<section><h2>${e(g.title)}</h2>${boxes(g.items)}</section>`,
   governance: g => `<section><h2>${e(g.title)}</h2><p class="muted">${e(g.lead)}</p>${boxes(g.items)}</section>`,

@@ -172,3 +172,13 @@ a.box{display:flex;flex-direction:column}
 .doff-c li::before{content:""!important;flex:none;width:5px;height:5px;border-radius:50%;background:var(--maroon);opacity:.75;transform:translateY(-3px)}
 @media (max-width:640px){.doff-c{grid-template-columns:1fr}}
 .doff-f p{text-align:justify!important;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+/* readable body text (old-site inspired) */
+:root{--f:"Mulish","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{font-family:var(--f);letter-spacing:.005em}
+:where(#app) p,:where(#app) li{line-height:1.85}
+#app .doff-p,#app .doff-f p,#app .doff-c li{color:#55606b;line-height:1.85}
+#app h1,#app h2,#app h3{letter-spacing:-.01em}
+/* one bullet style sitewide: small round maroon dot */
+#app .ticks li,#app .doff-l li,#app .acc2-l li,#app .oc-l li,#app .doff-c li{position:relative;display:block!important;padding:4px 0 4px 18px!important;line-height:1.75!important}
+#app .ticks li>.ico,#app .doff-l li>.ico,#app .acc2-l li>.ico,#app .oc-l li>.ico{display:none!important}
+#app .ticks li::before,#app .doff-l li::before,#app .acc2-l li::before,#app .oc-l li::before,#app .doff-c li::before{content:""!important;position:absolute;left:2px;top:calc(4px + .875em);width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--maroon);opacity:.8;transform:none!important}

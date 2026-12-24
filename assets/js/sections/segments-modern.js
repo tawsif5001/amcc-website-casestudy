@@ -1,6 +1,7 @@
 /* AMCC — Modern segment renderers (override the base set). */
 'use strict';
 const TOPIC_ICONS = [
+  [/bacterio/i, 'microscope'], [/parasit|mycolog/i, 'bug'], [/\bviro/i, 'virus'], [/immuno/i, 'shield'], [/infection/i, 'drop'],
   [/antimicrob|drug|pharmac|prescrib/i, 'pill'],
   [/dissection|gross anatomy|orthopaed/i, 'bone'], [/histolog|histopath|microb|bacterio|parasit|mycolog|general patholog|systemic patholog/i, 'microscope'],
   [/embryo|obstetric|maternal|child|labour/i, 'baby'], [/neuro|psychiatr/i, 'brain'], [/genetic|molecular/i, 'dna'],

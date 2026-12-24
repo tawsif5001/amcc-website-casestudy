@@ -24,7 +24,7 @@ const personRow = p => `<a class="person" href="#/staff/${e(p.id)}"><div class="
 
 const statsBlock = dark => `<div class="stats${dark ? ' dark' : ''}">${D.stats.map((s, k) => `<div><i class="sic">${ic(['cal', 'cap', 'hospital', 'building'][k] || 'award')}</i><b>${e(s.n)}${s.n === 500 ? '' : ''}</b><span>${e(s.l)}</span><small>${e(s.s)}</small></div>`).join('')}</div>`;
 
-const boxes = (items, cls) => `<div class="grid ${cls || 'g3'}">${items.map(x => `<div class="box">${ic(x[0])}<h3>${e(x[1])}</h3><p class="muted">${e(x[2])}</p></div>`).join('')}</div>`;
+const boxes = (items, cls) => `<div class="grid ${cls || 'g3'}">${items.map(x => `<div class="box">${x[3] ? `<img class="blogo" src="${e(x[3])}" alt="">` : ic(x[0])}<h3>${e(x[1])}</h3><p class="muted">${e(x[2])}</p></div>`).join('')}</div>`;
 
 const phases = items => `<ol class="stepper">${items.map((x, i) => `<li><div class="sh"><span class="dot">${ic(['book', 'shield', 'flask', 'hospital', 'award'][i] || 'check')}</span><span class="sn">0${i + 1}</span></div><span class="n">${e(x[0])}</span><b>${e(x[2])}</b><span class="d">${e(x[3].replace(/^\w/, c => c.toUpperCase()))}</span></li>`).join('')}</ol>`;
 
